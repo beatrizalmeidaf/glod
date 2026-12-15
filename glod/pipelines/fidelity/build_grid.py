@@ -184,9 +184,13 @@ def stage_score(args) -> None:
     if args.logits_fp32:
         use_fp32_logits(loaded.model)
     if qcfg is not None:
+        # FP8 (FineGrainedFP8) devolve valores nao finitos em toda linha que recebeu padding a
+        # esquerda: 1838/1838 linhas com padding contra 0/1234 sem padding no teste in the wild
+        # (python -m glod revision-extras fp8). Sem padding, nada se perde: uma sequencia por batch.
+        bs = 1 if args.load_in == "fp8" else args.batch_size
         with torch.inference_mode():
             res = score_fidelity(loaded, corpus, ref=torch.load(OUT / rs / rs / "bf16.pt"),
-                                 batch_size=args.batch_size, subset=subset_index(corpus.n_tokens, args.subset))
+                                 batch_size=bs, subset=subset_index(corpus.n_tokens, args.subset))
         res["meta"] = {"config": args.load_in, "model": args.model, "ref": rs, "kernel": "real"}
         torch.save(res, out_dir / f"{args.load_in}.pt")
         return
