@@ -196,6 +196,38 @@ def build_prompts_wikitext_natural(tokenizer, n: int, seed: int, cache_dir: str,
     return out
 
 
+WIKI_LANGS = ("pt", "de", "ru", "zh", "hi", "ar")
+
+
+def build_prompts_wiki_natural(tokenizer, n: int, seed: int, lang: str,
+                               prompt_tokens: int = 64, cont_tokens: int = 192) -> list[dict]:
+    """Texto REAL da Wikipedia num idioma nativo (wikimedia/wikipedia, dump 20231101, shard 0).
+
+    Mesmo desenho de `build_prompts_wikitext_natural` (64 tokens de prompt, 192 pontuados,
+    sem geracao), em idiomas e escritas que o estudo principal nao cobre: portugues nativo
+    (o do estudo era traduzido por maquina), alemao, russo, chines, hindi e arabe.
+    O shard vem de GLOD_WIKI_DIR/20231101.<lang>.parquet (baixado antes do registro).
+    """
+    import os
+    import pyarrow.parquet as pq
+
+    root = os.environ.get("GLOD_WIKI_DIR", "/raid/user_beatrizalmeida/ext_data/wikipedia")
+    texts = pq.read_table(f"{root}/20231101.{lang}.parquet", columns=["text"]).column("text").to_pylist()
+    rng = random.Random(seed)
+    need = prompt_tokens + cont_tokens
+    long_rows = [i for i, s in enumerate(texts) if len(s) > 4 * need]
+    out = []
+    for i in rng.sample(long_rows, min(8 * n, len(long_rows))):
+        ids = tokenizer(texts[i].strip(), add_special_tokens=False)["input_ids"]
+        if len(ids) < need:
+            continue
+        out.append({"prompt": tokenizer.decode(ids[:prompt_tokens]), "gold": "",
+                    "source": f"wiki_{lang}", "continuation": tokenizer.decode(ids[prompt_tokens:need])})
+        if len(out) >= n:
+            break
+    return out
+
+
 def natural_corpus(tokenizer, records: list[dict]) -> "GeneratedCorpus":
     """GeneratedCorpus a partir de texto dado (campo `continuation`), sem gerar nada."""
     prompt_ids, gen_ids, keep = [], [], []

@@ -1,0 +1,76 @@
+{
+ "builder_sha256": {
+  "glod/corpora/registry.py": "fdc609d28f3cb2126d70c4d92e58b1c3955601d8af9ae2113ba9954621e21de8",
+  "glod/corpora/token_oracle.py": "048cee6f4a3a42146928079ace3ca44b823f7a2161f8b9c3adea45b9bcce694a"
+ },
+ "calibration": "unchanged: 128 windows of 512 tokens of English WikiText-2 training text",
+ "code_commit": "7d96bc7687821ec5ece0bed7776e2078234dcaf3",
+ "code_note": "working tree modified (native Wikipedia corpus builder, FP8 batch fix, revision analyses); sha256 of the corpus builder files below",
+ "configs_simulated": [
+  "u8",
+  "u6",
+  "u5",
+  "u4",
+  "kv4",
+  "kv3",
+  "mag20",
+  "g4",
+  "gptq4",
+  "awq4",
+  "sgpt50",
+  "wanda50"
+ ],
+ "corpora": [
+  "wiki_pt",
+  "wiki_de",
+  "wiki_ru",
+  "wiki_zh",
+  "wiki_hi",
+  "wiki_ar"
+ ],
+ "criteria": {
+  "L1": {
+   "applies_to": "each reference with >= 8 configs",
+   "pass_if": "within the published range [0.459, 0.578]",
+   "what": "per-reference exponent of log flips on log KL (configs with 1e-3 < KL < 2)"
+  },
+  "L2": {
+   "pass_if": "within [0.99, 1.25], the 5th-95th percentile band of the 54 published per-reference medians",
+   "what": "per-reference median flips/TV"
+  },
+  "L3": {
+   "pass_if": ">= 90% of configurations of a reference within [0.89, 1.29], the central 95% of the 802 published configurations",
+   "what": "per-configuration flips/TV"
+  },
+  "L4": {
+   "pass_if": "for every model, the TV route's median absolute relative error is below the KL route's and at most 10%",
+   "routes": {
+    "KL": "flips_B = median_A(flips/sqrt(KL)) * sqrt(KL_B)",
+    "TV": "flips_B = median_A(flips/TV) * TV_B"
+   },
+   "what": "cross-language transfer within a model: predict language B's per-config flips from language A, every ordered pair"
+  },
+  "L5": {
+   "pass_if": "for every model, the spread of flips/TV is smaller than the spread of kappa",
+   "what": "spread across the six languages of a model: max/min of the per-reference median flips/TV vs max/min of kappa (Eq. 4)"
+  }
+ },
+ "data": "wikimedia/wikipedia dump 20231101, shard 00000 per language; 256 articles sampled with seed 0; 64-token prompt, 192 scored tokens of the actual article text (no generation), as wikitext_nat",
+ "exclusions": [
+  "a run whose KL or TV is not finite is reported as a kernel failure and excluded",
+  "a (model, language) whose corpus cannot be built or loaded is reported and dropped; the criteria stay unchanged for the others"
+ ],
+ "languages_note": "pt is native Portuguese (the main study's Portuguese was machine-translated); scripts: Latin, Cyrillic, Han, Devanagari, Arabic",
+ "models": [
+  "google/gemma-3-4b-it",
+  "Qwen/Qwen3-8B",
+  "NousResearch/Meta-Llama-3-8B-Instruct"
+ ],
+ "models_note": "all three are in the main study; this tests transfer to new languages, as the code corpus tested transfer to a new domain",
+ "registered_at": "2026-12-15T21:07:45.644352+00:00",
+ "registered_before": "any reference corpus or score in these languages was generated",
+ "scoring": "teacher forcing, fp32 output head, top-64 plus tail, as in the main study",
+ "sha256_method": "sha256 of json.dumps(body without sha256_of_body/sha256_method/registered_at, sort_keys=True, ensure_ascii=False)",
+ "sha256_of_body": "ed81ba89c95eb7d35acf821598edfb434930a1f3765ea195c44c9561168bc804",
+ "title": "Multilingual test: native-language natural text in six languages and scripts"
+}
