@@ -44,6 +44,7 @@ STAGES: dict[str, str] = {
     "wild-check": "glod.pipelines.fidelity.wild_check",
     "moe-routing": "glod.pipelines.fidelity.moe_routing",
     "ext-report": "glod.pipelines.fidelity.ext_report",
+    "lora-ladder": "glod.pipelines.finetune.lora_ladder",            # adaptadores LoRA em escada de passos
     "revision-extras": "glod.pipelines.fidelity.revision_extras",   # analises da revisao ACL (CPU)
     # ataque adversarial
     "adv-single": "glod.pipelines.adversarial.single_layer",

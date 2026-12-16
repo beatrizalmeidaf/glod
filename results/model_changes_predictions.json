@@ -1,0 +1,137 @@
+{
+ "code_commit": "b9829959e654781d6a1c4c366309ef62c81df223",
+ "code_note": "working tree adds glod/core/model_changes.py, glod/pipelines/finetune/lora_ladder.py and the gguf@/ckpt@/lora@ configurations of build_grid; sha256 below",
+ "code_sha256": {
+  "glod/core/model_changes.py": "202acde5f62defbd0e2c512e54b410c26b5c183320cb60ad7d68efb5892df356",
+  "glod/pipelines/fidelity/build_grid.py": "8b5f5405b20596aebbaa17541621e4f9ac0c6e6fd20f210137ec09cb3c898712",
+  "glod/pipelines/finetune/lora_ladder.py": "c1f1dc5fd83f39d52655c760457999787df2f47f95968a657d5e28bdb7fce0ef"
+ },
+ "configs": {
+  "gguf": {
+   "files": {
+    "Qwen/Qwen3-4B": [
+     "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+     "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+     "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+     "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+     "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf"
+    ],
+    "allenai/OLMo-2-0425-1B-Instruct": [
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+     "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf"
+    ],
+    "google/gemma-3-4b-it": [
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+     "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf"
+    ]
+   },
+   "how": "every quantized matrix of the file (attention and MLP projections, token embedding, output head) dequantized exactly with gguf-py and written into the dense model; norms kept (stored unquantized in GGUF); kernels are not llama.cpp's"
+  },
+  "lora": {
+   "alpha": 32,
+   "batch_size": 8,
+   "data": "databricks/databricks-dolly-15k, shuffled with seed 0, chat template, loss on response tokens only",
+   "lr": 0.0001,
+   "max_len": 512,
+   "merge": "W + (alpha/r) B A",
+   "optimizer": "AdamW, 10-step linear warm-up, constant lr, grad-norm clip 1.0",
+   "rank": 16,
+   "steps": [
+    10,
+    25,
+    50,
+    100,
+    200,
+    400
+   ],
+   "targets": "q,k,v,o,gate,up,down projections of every decoder layer"
+  },
+  "updates": {
+   "Qwen/Qwen3-4B": [
+    "Qwen/Qwen3-4B-Instruct-2507",
+    "Qwen/Qwen3-4B-Thinking-2507"
+   ],
+   "allenai/OLMo-2-0425-1B-Instruct": [
+    "allenai/OLMo-2-0425-1B-SFT",
+    "allenai/OLMo-2-0425-1B-DPO",
+    "allenai/OLMo-2-0425-1B-RLVR1",
+    "allenai/OLMo-2-0425-1B"
+   ],
+   "google/gemma-3-4b-it": [],
+   "note": "every tensor of the decoder and the head of the other release is loaded into the reference architecture; no Gemma-3-4B update with the same tokenizer was accessible"
+  }
+ },
+ "corpora": [
+  "gsm8k",
+  "mmlu_en",
+  "wikitext",
+  "wikitext_nat"
+ ],
+ "criteria": {
+  "F1": {
+   "pass_if": ">= 90% per reference",
+   "what": "as G1 for the LoRA configurations"
+  },
+  "F2": {
+   "pass_if": "within [0.99, 1.25]",
+   "what": "as G2 for the LoRA configurations"
+  },
+  "F3": {
+   "pass_if": "median within [0.90, 1.10] per reference",
+   "what": "as G3 for the LoRA configurations"
+  },
+  "G1": {
+   "pass_if": ">= 90% per reference",
+   "what": "GGUF configurations with 1e-3 < KL <= 2 whose flips/TV lies in [0.89, 1.29], the central 95% of the 802 published configurations"
+  },
+  "G2": {
+   "pass_if": "within [0.99, 1.25], the 5th-95th percentile band of the 54 published per-reference medians",
+   "what": "per-reference median flips/TV of the GGUF configurations"
+  },
+  "G3": {
+   "pass_if": "median of flips/predicted within [0.90, 1.10] per reference",
+   "what": "GGUF configurations against the reference's sqrt(KL) curve: log flips = a log KL + b fitted on its twelve published simulated configurations (1e-3 < KL < 2)"
+  },
+  "U1": {
+   "pass_if": ">= 90% of cells",
+   "what": "each (update, corpus) cell: flips/TV within [0.89, 1.29] if KL <= 0.25 nats, otherwise within 25% of the reference's median flips/TV over its published configurations in the kappa window"
+  },
+  "U2": {
+   "pass_if": "TV misorders fewer pairs than KL",
+   "what": "pooling all new configurations of the twelve references, the share of pairs whose flip rates differ by at least 10% that each statistic orders wrongly"
+  },
+  "U3": {
+   "pass_if": "median absolute relative error <= 10%",
+   "what": "TV read as the flip rate with no constant, over all new configurations with KL <= 2"
+  }
+ },
+ "exclusions": [
+  "a run whose KL or TV is not finite is reported as a failure and excluded",
+  "a GGUF file whose tensors cannot be dequantized or mapped, or a release that cannot be loaded, is reported and dropped; the criteria stay unchanged for the others",
+  "an update identical to the reference (KL = 0 and no flip) is reported as identical and excluded",
+  "configurations with KL > 2 nats are reported but enter no criterion except U1"
+ ],
+ "models": [
+  "google/gemma-3-4b-it",
+  "Qwen/Qwen3-4B",
+  "allenai/OLMo-2-0425-1B-Instruct"
+ ],
+ "models_note": "all three are in the main study, with fp32-head references and the twelve simulated configurations on the four corpora below",
+ "registered_at": "2026-12-16T16:04:59.862519+00:00",
+ "registered_before": "any GGUF, LoRA or version-update configuration was scored or any adapter trained",
+ "scoring": "teacher forcing against the published fp32-head reference of each (model, corpus), top-64 plus tail, as in the main study",
+ "sha256_method": "sha256 of json.dumps(body without sha256_of_body/sha256_method/registered_at, sort_keys=True, ensure_ascii=False)",
+ "sha256_of_body": "e8d5e8e381a4d7ea45e833fa0306a7016ed6d03f3ee9b2157eb64b4b0a06e992",
+ "title": "Model changes beyond simulated compression: llama.cpp GGUF files, LoRA fine-tuning and released version updates"
+}

@@ -18,6 +18,9 @@ Gramatica de configuracoes:
   sgptP sgpt24         SparseGPT P% / 2:4
   wandaP wanda24       Wanda P% / 2:4
   ofc@<repo>           checkpoint GPTQ/AWQ oficial desquantizado (ex.: ofc@Qwen/Qwen2.5-7B-Instruct-AWQ)
+  gguf@<repo>/<file>   arquivo GGUF do llama.cpp, desquantizado exatamente (ex.: gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf)
+  ckpt@<repo>          outro release da mesma arquitetura (atualizacao de versao, estagio de pos-treino)
+  lora@<run>           adaptador LoRA de `python -m glod lora-ladder` (OUT/lora/<modelo>/<run>)
 
     python -m glod grid gen   --model Qwen/Qwen3-4B --device cuda:0
     python -m glod grid score --model Qwen/Qwen3-4B --device cuda:0 --configs bf16 u4 gptq4
@@ -38,6 +41,7 @@ from pathlib import Path
 import torch
 
 from glod.core import compressors as C
+from glod.core import model_changes as MC
 from glod.core.elastic_depth import make_elastic_depth
 from glod.core.fidelity import score_fidelity, subset_index
 from glod.core.model_loader import load_model
@@ -117,6 +121,17 @@ def apply_config(name: str, loaded, bank: C.WeightBank, ctrl, calib_fn, args):
         meta["seconds"] = time.time() - t0
     elif name.startswith("ofc@"):
         meta = C.load_official_quantized(bank, name[4:], args.cache_dir)
+    elif name.startswith("gguf@"):
+        # gguf@<repo>/<file.gguf>: llama.cpp file, every quantized matrix dequantized exactly
+        from huggingface_hub import hf_hub_download
+        repo, fname = name[5:].rsplit("/", 1)
+        meta = MC.load_gguf(bank, loaded.model, hf_hub_download(repo, fname, cache_dir=extra_cache(args)))
+    elif name.startswith("ckpt@"):
+        # ckpt@<repo>: another release of the same architecture (version update, post-training stage)
+        meta = MC.load_full_checkpoint(bank, loaded.model, name[5:], extra_cache(args))
+    elif name.startswith("lora@"):
+        # lora@<run>: adapter from `python -m glod lora-ladder`, merged as W + (alpha/r) B A
+        meta = MC.apply_lora(bank, OUT / "lora" / args.model.split("/")[-1] / name[5:])
     else:
         raise ValueError(f"configuracao desconhecida: {name}")
     try:
@@ -124,6 +139,12 @@ def apply_config(name: str, loaded, bank: C.WeightBank, ctrl, calib_fn, args):
             yield meta
     finally:
         bank.restore()
+
+
+def extra_cache(args) -> str:
+    """Downloads used once (GGUF files, other releases) go to GLOD_EXTRA_CACHE, if set."""
+    import os
+    return os.environ.get("GLOD_EXTRA_CACHE", args.cache_dir)
 
 
 def quant_config(name: str):
