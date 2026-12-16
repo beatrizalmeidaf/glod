@@ -8,6 +8,7 @@
     GLOD_RESULTS=/local/$USER/ews_results/fid_multi python -m glod revision-extras multi   # criterios L1-L5
     python -m glod revision-extras lookup      # ler um KL/TV publicado: erro com constantes por corpus, modelo nao visto
     GLOD_RESULTS=/local/$USER/ews_results/fid_wild python -m glod revision-extras fp8
+    GLOD_RESULTS=/local/$USER/ews_results/fid_changes python -m glod revision-extras changes  # G1-G3, F1-F3, U1-U3
 
 Cada subcomando grava analysis/revision_<nome>.json na arvore GLOD_RESULTS.
 """
@@ -470,6 +471,114 @@ def cmd_fp8(args) -> None:
     _write("fp8", out)
 
 
+# ---------------------------------------------------------------- changes
+SIM = ["u8", "u6", "u5", "u4", "kv4", "kv3", "mag20", "g4", "gptq4", "awq4", "sgpt50", "wanda50"]
+
+
+def cmd_changes(args) -> None:
+    """Aplica os criterios G1-G3, F1-F3, U1-U3 (results/model_changes_predictions.json), como registrados."""
+    import hashlib
+    import os
+    from glod.paths import ref_slug
+    reg = json.loads(Path(args.registration).read_text())
+    body = {k: v for k, v in reg.items() if k not in ("sha256_of_body", "sha256_method", "registered_at")}
+    ok_hash = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == reg["sha256_of_body"]
+    print(f"registration hash {'OK' if ok_hash else 'MISMATCH'} ({reg['sha256_of_body'][:16]}, {reg['registered_at']})")
+    fid = Path(os.environ.get("FID", f"/local/{os.environ.get('USER')}/ews_results/fid"))
+    kinds = {"lora@": "lora", "gguf@": "gguf", "ckpt@": "update"}
+    pts, refinfo, excluded = [], {}, []
+    for m in reg["models"]:
+        for c in reg["corpora"]:
+            rs = ref_slug(m, corpus=c, fp32=True)
+            ref = _load(fid / rs / rs / "bf16.pt")
+            sim = []
+            for cfg in SIM:
+                r = _load(fid / rs / rs / f"{cfg}.pt")
+                sim.append({"flip": (r["top1"] != ref["top1"]).double().mean().item(),
+                            "kl": r["kl"].double().mean().item(), "tv": r["tv"].double().mean().item()})
+            s = [v for v in sim if 1e-3 < v["kl"] < 2 and v["flip"] > 0]
+            a, b = np.polyfit(np.log([v["kl"] for v in s]), np.log([v["flip"] for v in s]), 1)
+            win = [v["flip"] / v["tv"] for v in sim if KAPPA_WIN[0] < v["kl"] < KAPPA_WIN[1]]
+            refinfo[(m, c)] = {"a": float(a), "b": float(b), "win_ratio": float(np.median(win)) if win else float(np.median([v["flip"] / v["tv"] for v in sim]))}
+            d = ROOT / rs / rs
+            for f in sorted(d.glob("*@*.pt")):
+                cfg = f.stem.replace("--", "/")
+                kind = next((k for p_, k in kinds.items() if cfg.startswith(p_)), None)
+                if kind is None:
+                    continue
+                r = _load(f)
+                kl, tv = r["kl"].double().mean().item(), r["tv"].double().mean().item()
+                fl = (r["top1"] != ref["top1"]).double().mean().item()
+                if not (math.isfinite(kl) and math.isfinite(tv)):
+                    excluded.append(f"{rs}/{cfg}: non-finite"); continue
+                if kl == 0 and fl == 0:
+                    excluded.append(f"{rs}/{cfg}: identical to the reference"); continue
+                pts.append({"model": m, "corpus": c, "kind": kind, "config": cfg, "flip": fl, "kl": kl, "tv": tv,
+                            "ratio": fl / tv if tv > 0 else float("nan"),
+                            "dev_kl_curve": fl / math.exp(b + a * math.log(kl)) if kl > 0 else float("nan")})
+    res = {"hash_ok": ok_hash, "excluded": excluded, "points": pts, "refs": {}, "criteria": {}}
+    band = lambda x: 0.89 <= x <= 1.29
+    for (m, c), info in refinfo.items():
+        rr = {}
+        for kind, (c1, c2, c3) in {"gguf": ("G1", "G2", "G3"), "lora": ("F1", "F2", "F3")}.items():
+            P = [p_ for p_ in pts if p_["model"] == m and p_["corpus"] == c and p_["kind"] == kind and p_["kl"] <= 2]
+            if not P:
+                continue
+            inb = float(np.mean([band(p_["ratio"]) for p_ in P if p_["kl"] > 1e-3] or [float("nan")]))
+            med = float(np.median([p_["ratio"] for p_ in P]))
+            dev = [p_["dev_kl_curve"] for p_ in P if 1e-3 < p_["kl"] < 2]
+            mdev = float(np.median(dev)) if dev else None
+            rr[kind] = {"n": len(P), "frac_in_band": inb, "median_ratio": med, "median_dev_kl_curve": mdev,
+                        c1: inb >= 0.90, c2: 0.99 <= med <= 1.25, c3: (mdev is not None and 0.90 <= mdev <= 1.10)}
+        res["refs"][f"{m}|{c}"] = rr
+        print(f"{m.split('/')[-1][:24]:24s} {c:12s} " + " | ".join(
+            f"{k}: n={v['n']} in-band {100*v['frac_in_band']:.0f}% med {v['median_ratio']:.3f} dev {v['median_dev_kl_curve'] if v['median_dev_kl_curve'] is None else round(v['median_dev_kl_curve'],3)}"
+            for k, v in rr.items()))
+    for kind, crits in {"gguf": ("G1", "G2", "G3"), "lora": ("F1", "F2", "F3")}.items():
+        for cr in crits:
+            v = [r[kind][cr] for r in res["refs"].values() if kind in r]
+            res["criteria"][cr] = {"passed": int(sum(v)), "of": len(v)}
+    cells = []
+    for p_ in pts:
+        if p_["kind"] != "update":
+            continue
+        w = refinfo[(p_["model"], p_["corpus"])]["win_ratio"]
+        ok = band(p_["ratio"]) if p_["kl"] <= 0.25 else abs(p_["ratio"] / w - 1) <= 0.25
+        cells.append(ok)
+        print(f"update {p_['config']:42s} {p_['corpus']:12s} KL {p_['kl']:.3f} TV {p_['tv']:.3f} flips {p_['flip']:.3f} ratio {p_['ratio']:.3f} -> {ok}")
+    res["criteria"]["U1"] = {"passed": int(sum(cells)), "of": len(cells), "pass": bool(cells) and float(np.mean(cells)) >= 0.90}
+    Q = [p_ for p_ in pts if p_["flip"] > 0]
+    wrong = {"tv": 0, "kl": 0}; n = 0
+    for i in range(len(Q)):
+        for j in range(i + 1, len(Q)):
+            A, B = Q[i], Q[j]
+            if max(A["flip"], B["flip"]) / min(A["flip"], B["flip"]) < 1.10:
+                continue
+            n += 1
+            s_ = np.sign(A["flip"] - B["flip"])
+            wrong["tv"] += np.sign(A["tv"] - B["tv"]) != s_
+            wrong["kl"] += np.sign(A["kl"] - B["kl"]) != s_
+    res["criteria"]["U2"] = {"pairs": n, "tv_misordered": wrong["tv"] / max(n, 1), "kl_misordered": wrong["kl"] / max(n, 1),
+                             "pass": wrong["tv"] < wrong["kl"]}
+    e = [abs(p_["tv"] - p_["flip"]) / p_["flip"] for p_ in pts if p_["kl"] <= 2 and p_["flip"] > 0]
+    res["criteria"]["U3"] = {"median_abs_err": float(np.median(e)) if e else None, "n": len(e),
+                             "pass": bool(e) and float(np.median(e)) <= 0.10}
+    for kind in ("gguf", "lora", "update"):
+        P = [p_ for p_ in pts if p_["kind"] == kind]
+        if P:
+            res[f"summary_{kind}"] = {"n": len(P), "median_ratio": float(np.median([p_["ratio"] for p_ in P])),
+                                      "ratio_range": [float(min(p_["ratio"] for p_ in P)), float(max(p_["ratio"] for p_ in P))],
+                                      "kl_range": [float(min(p_["kl"] for p_ in P)), float(max(p_["kl"] for p_ in P))],
+                                      "median_dev_kl_curve": float(np.nanmedian([p_["dev_kl_curve"] for p_ in P]))}
+    print(json.dumps(res["criteria"], indent=1))
+    for kind in ("gguf", "lora", "update"):
+        if f"summary_{kind}" in res:
+            print(kind, json.dumps(res[f"summary_{kind}"]))
+    if excluded:
+        print("excluded:", excluded)
+    _write("changes", res)
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -479,6 +588,7 @@ def main(argv=None) -> int:
     pp = sp.add_parser("ppl"); pp.add_argument("--csv", default="data/measurements.csv"); pp.add_argument("--boot", type=int, default=300); pp.set_defaults(fn=cmd_ppl)
     mu = sp.add_parser("multi"); mu.add_argument("--registration", default="results/multilingual_predictions.json"); mu.set_defaults(fn=cmd_multi)
     lk = sp.add_parser("lookup"); lk.add_argument("--csv", default="data/measurements.csv"); lk.set_defaults(fn=cmd_lookup)
+    ch = sp.add_parser("changes"); ch.add_argument("--registration", default="results/model_changes_predictions.json"); ch.set_defaults(fn=cmd_changes)
     f = sp.add_parser("fp8"); f.add_argument("--batch-size", type=int, default=8); f.set_defaults(fn=cmd_fp8)
     a = p.parse_args(argv)
     a.fn(a)
