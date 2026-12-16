@@ -79,6 +79,17 @@ def test_family_offsets_reproduce_table5():
         assert abs(10 ** st.mean(v) - N["family_offsets"][f]["factor"]) < 1e-6, f
 
 
+def test_tv_ratio_matches_paper():
+    """Sec. 4 of the paper: median flips/TV 1.049, central 95% 0.89--1.29, CV 9.4% vs 34%."""
+    with CSV.open() as f:
+        rows = list(csv.DictReader(f))
+    r_tv = sorted(float(r["flip"]) / float(r["tv"]) for r in rows)
+    r_kl = [float(r["flip"]) / math.sqrt(float(r["kl"])) for r in rows]
+    assert round(st.median(r_tv), 3) == 1.049
+    assert abs(st.pstdev(r_tv) / st.mean(r_tv) - 0.094) < 0.0005
+    assert abs(st.pstdev(r_kl) / st.mean(r_kl) - 0.34) < 0.005
+
+
 def test_no_synthetic_data_in_demo():
     """O script de demonstracao nao pode voltar a inventar dados."""
     src = (ROOT / "scripts" / "test_formula.py").read_text()

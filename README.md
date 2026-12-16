@@ -61,39 +61,41 @@ $$ \mathrm{KL} = \frac{1}{2} \delta^\top F \delta + O(\lVert\delta\rVert^3) $$
 
 ## Quick Start
 
-Two ways to check the predictions without running GPU experiments, and one command for your own checkpoints.
+Ways to check the paper's numbers without a GPU, and one command for your own checkpoints.
 
 ### 1. Web simulator
 The interactive simulator lives on the [`site-review` branch](https://github.com/beatrizalmeidaf/glod/tree/site-review) (`index.html`, `index-pt.html`): pick a model, corpus and compressor, and compare the paper's two readings, κ·√KL and total variation, with the real measurements.
 
-### 2. Test the law against real measurements, without a GPU
+### 2. Check the paper's numbers against real measurements, without a GPU
 
-The file [`data/measurements.csv`](data/measurements.csv) contains the **802 measured configurations** from the paper — model, corpus, family, configuration, KL, flips and TV. The script below uses only the Python standard library and **simulates nothing**: it compares the prediction against what was actually observed.
+The file [`data/measurements.csv`](data/measurements.csv) contains the **802 measured configurations** from the paper (model, corpus, family, configuration, KL, flips and TV). The script below uses only the Python standard library and simulates nothing: it compares each prediction with what was observed.
 
 ```bash
-# predicted vs measured, configuration by configuration, on one reference
-$ python3 scripts/test_formula.py --model gemma-3-4b-it --corpus gsm8k
+# total variation as a flip rate, over all 802 configurations (Sec. 4)
+$ python3 scripts/test_formula.py --ratio
 
-measured kappa (Eq. 4, window 0.001 < KL < 0.05) : 0.1299
-fitted exponent in log-log                       : 0.5179  (R2 0.9960)
+median flips/TV                    : 1.049
+central 95% of configurations      : 0.89 -- 1.29
+coefficient of variation, flips/TV : 9.4%
+coefficient of variation, flips/sqrt(KL) : 34.2%
 
-config       family               KL  measured flips predicted      error
-----------------------------------------------------------------------
-u8           rtn             0.00067       0.00361    0.00336   -6.8%
-kv4          kv              0.01043       0.01327    0.01327   +0.0%
-u5           rtn             0.01835       0.01740    0.01760   +1.1%
-mag20        magnitude       0.04413       0.02839    0.02729   -3.9%
-...
-median absolute error inside the kappa window     : 1.1%
+corpus         configs  flips/TV  flips/sqrt(KL)
+-------------------------------------------------
+gsm8k              108     1.002           0.186
+mix                363     1.034           0.236
+mmlu_en            108     1.042           0.271
+wikitext           120     1.098           0.362
+wikitext_nat       103     1.191           0.450
 ```
 
 ```bash
-$ python3 scripts/test_formula.py --families   # the central question, at matched KL
+$ python3 scripts/test_formula.py --model gemma-3-4b-it --corpus gsm8k   # TV vs kappa*sqrt(KL), per configuration
+$ python3 scripts/test_formula.py --families   # family deviations at matched KL (Sec. 5)
 $ python3 scripts/test_formula.py --list       # the 54 available references
-$ python3 scripts/test_formula.py --kappa 0.35 --kl 0.10   # just the prediction
+$ python3 scripts/test_formula.py --kappa 0.35 --kl 0.10   # just the KL-based prediction
 ```
 
-The `--families` mode reproduces the in-sample family deviations behind the paper's family table (clustered by reference; the paper additionally refits each curve without the family and clusters by model) using solely the public CSV, and [`tests/test_measurements_csv.py`](tests/test_measurements_csv.py) locks this agreement in place.
+[`tests/test_measurements_csv.py`](tests/test_measurements_csv.py) locks these numbers to the paper's.
 
 ### 3. Report on your own compressed model
 
