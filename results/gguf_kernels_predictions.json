@@ -1,0 +1,68 @@
+{
+ "title": "GGUF files under llama.cpp's own CUDA kernels",
+ "registered_before": "any GGUF file or dense BF16 GGUF was run through llama.cpp",
+ "code_commit": "593aff9f4f4998bdf8b54a67a1e5ad25672ea0fd",
+ "code_sha256": {
+  "glod/pipelines/fidelity/llamacpp_score.py": "369ecf804095d1cbb6483c15eb2fd4f3632016feb33dc46f6f4412bfda0de828",
+  "scripts/bg/run_llamacpp.sh": "eb7020dfc4cf011e2171b5792afd6f82a489dbebeb972f27dadad7c1f059524a"
+ },
+ "models": [
+  "Qwen/Qwen3-4B",
+  "allenai/OLMo-2-0425-1B-Instruct",
+  "google/gemma-3-4b-it"
+ ],
+ "corpora": [
+  "gsm8k",
+  "mmlu_en",
+  "wikitext",
+  "wikitext_nat"
+ ],
+ "files": {
+  "Qwen/Qwen3-4B": [
+   "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+   "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+   "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+   "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+   "Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf"
+  ],
+  "allenai/OLMo-2-0425-1B-Instruct": [
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+   "allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf"
+  ],
+  "google/gemma-3-4b-it": [
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+   "unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf"
+  ]
+ },
+ "runtime": "llama-cpp-python 0.3.38 built with GGML_CUDA for sm_90 (CUDA 12.6), every layer on one H100, llama.cpp's default kernels and batch sizes (n_batch = n_ubatch = 512); each reference sequence evaluated alone from an empty KV cache",
+ "scoring": "teacher forcing on the token ids of the published reference corpus; logits of the generated positions compared with the published fp32-head HF reference as in the main study (flips against the reference top-1; KL and TV on the reference top-64 plus tail); per (file, corpus) means over all generated tokens",
+ "dense_floor": "each HF checkpoint converted to BF16 GGUF with the convert_hf_to_gguf.py vendored in llama-cpp-python 0.3.38 and run the same way; reported as the kernel floor, enters no criterion",
+ "comparison": "the dequantized scores of the same files are those of results/model_changes_outcomes.json (registered test of model changes)",
+ "criteria": {
+  "K1": "per reference (model, corpus): at least 90% of its GGUF files with 1e-3 < KL <= 2 have flips/TV within 0.89-1.29 (central 95% of the 802 published configurations)",
+  "K2": "per reference: median flips/TV over its GGUF files within 0.99-1.25 (5th-95th percentile of the 54 published per-reference medians)",
+  "K3": "per reference: median over its GGUF files of flips under llama.cpp kernels divided by flips of the dequantized file within 0.90-1.10",
+  "K4": "per reference: median over its GGUF files of flips/TV under llama.cpp kernels divided by flips/TV of the dequantized file within 0.90-1.10",
+  "summary": "each criterion is reported as references passing out of 12; no pooled pass/fail threshold"
+ },
+ "exclusions": [
+  "a file that llama.cpp cannot load, or a run with non-finite KL or TV, is reported as a failure and excluded",
+  "files with KL <= 1e-3 or KL > 2 under the kernels are reported but enter no criterion",
+  "a file whose dequantized score is missing enters K3/K4 only if both scores exist"
+ ],
+ "notes": "OLMo-2-1B on wikitext and wikitext-nat already fell outside the K2 band in the dequantized test (1.30); K1/K2 are kept identical to G1/G2 regardless",
+ "sha256_method": "sha256 of json.dumps(body without sha256_of_body/sha256_method/registered_at, sort_keys=True, ensure_ascii=False)",
+ "sha256_of_body": "b5882aad56b2cd6d349cfa50a0bd1875cdeefec178a437a426465824b5635e60",
+ "registered_at": "2026-12-17T17:48:33.458278+00:00"
+}
