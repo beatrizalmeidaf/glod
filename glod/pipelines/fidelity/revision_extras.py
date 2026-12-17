@@ -579,6 +579,78 @@ def cmd_changes(args) -> None:
     _write("changes", res)
 
 
+
+# ---------------------------------------------------------------- GGUF under llama.cpp kernels
+def cmd_kernels(args) -> None:
+    """Aplica K1-K4 (results/gguf_kernels_predictions.json), como registrados."""
+    import hashlib
+    reg = json.loads(Path(args.registration).read_text())
+    body = {k: v for k, v in reg.items() if k not in ("sha256_of_body", "sha256_method", "registered_at")}
+    ok_hash = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == reg["sha256_of_body"]
+    print(f"registration hash {'OK' if ok_hash else 'MISMATCH'} ({reg['sha256_of_body'][:16]}, {reg['registered_at']})")
+    deq = {}
+    for q in json.loads(Path(args.dequantized).read_text())["points"]:
+        if q["kind"] == "gguf":
+            deq[(q["model"], q["corpus"], q["config"].rsplit("/", 1)[1])] = q
+    band, med_band, rel = (0.89, 1.29), (0.99, 1.25), (0.90, 1.10)
+    inside = lambda x, b: b[0] <= x <= b[1]
+    rows, floor, excluded, crit = [], [], [], {k: {"passed": 0, "of": 0} for k in ("K1", "K2", "K3", "K4")}
+    per_ref = {}
+    for m, files in reg["files"].items():
+        short = m.split("/")[-1]
+        for c in reg["corpora"]:
+            d = ROOT / "llamacpp" / f"{short}__{c}"
+            fl = d / "dense-BF16.json"
+            if fl.exists():
+                floor.append(json.loads(fl.read_text()))
+            pts = []
+            for g in files:
+                fn_ = g.rsplit("/", 1)[1]
+                f = d / f"{fn_[:-5]}.json"
+                if not f.exists():
+                    excluded.append({"model": m, "corpus": c, "file": fn_, "why": "missing (failed to load or run)"})
+                    continue
+                r = json.loads(f.read_text())
+                if not r["finite"]:
+                    excluded.append({"model": m, "corpus": c, "file": fn_, "why": "non-finite"})
+                    continue
+                q = deq.get((m, c, fn_))
+                r.update(ratio=r["flip"] / r["tv"],
+                         deq_flip=q["flip"] if q else None, deq_ratio=q["ratio"] if q else None,
+                         deq_kl=q["kl"] if q else None)
+                rows.append(r)
+                pts.append(r)
+            win = [r for r in pts if 1e-3 < r["kl"] <= 2]
+            if not win:
+                continue
+            k1 = np.mean([inside(r["ratio"], band) for r in win]) >= 0.9
+            k2 = inside(float(np.median([r["ratio"] for r in win])), med_band)
+            pair = [r for r in win if r["deq_flip"]]
+            k3 = inside(float(np.median([r["flip"] / r["deq_flip"] for r in pair])), rel) if pair else None
+            k4 = inside(float(np.median([r["ratio"] / r["deq_ratio"] for r in pair])), rel) if pair else None
+            per_ref[f"{short}|{c}"] = {
+                "n": len(win), "median_ratio": float(np.median([r["ratio"] for r in win])),
+                "in_band": f"{sum(inside(r['ratio'], band) for r in win)}/{len(win)}",
+                "median_flip_kernel_over_deq": float(np.median([r["flip"] / r["deq_flip"] for r in pair])) if pair else None,
+                "median_ratio_kernel_over_deq": float(np.median([r["ratio"] / r["deq_ratio"] for r in pair])) if pair else None,
+                "K1": bool(k1), "K2": bool(k2), "K3": k3, "K4": k4}
+            for k, v in (("K1", k1), ("K2", k2), ("K3", k3), ("K4", k4)):
+                if v is not None:
+                    crit[k]["of"] += 1
+                    crit[k]["passed"] += int(bool(v))
+            print(f"{short:26s} {c:13s} n={len(win)} med ratio {per_ref[f'{short}|{c}']['median_ratio']:.3f} "
+                  f"band {per_ref[f'{short}|{c}']['in_band']} flips k/deq {per_ref[f'{short}|{c}']['median_flip_kernel_over_deq']} "
+                  f"ratio k/deq {per_ref[f'{short}|{c}']['median_ratio_kernel_over_deq']}")
+    allw = [r for r in rows if 1e-3 < r["kl"] <= 2]
+    summary = {"n": len(allw), "median_ratio": float(np.median([r["ratio"] for r in allw])) if allw else None,
+               "median_flip_kernel_over_deq": float(np.median([r["flip"] / r["deq_flip"] for r in allw if r["deq_flip"]])) if allw else None,
+               "median_ratio_kernel_over_deq": float(np.median([r["ratio"] / r["deq_ratio"] for r in allw if r["deq_ratio"]])) if allw else None,
+               "floor_flip_range": [min(f["flip"] for f in floor), max(f["flip"] for f in floor)] if floor else None,
+               "floor_kl_range": [min(f["kl"] for f in floor), max(f["kl"] for f in floor)] if floor else None}
+    print(json.dumps(crit)); print(json.dumps(summary))
+    _write("kernels", {"hash_ok": ok_hash, "criteria": crit, "summary": summary, "per_reference": per_ref,
+                       "rows": rows, "dense_floor": floor, "excluded": excluded})
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -588,6 +660,7 @@ def main(argv=None) -> int:
     pp = sp.add_parser("ppl"); pp.add_argument("--csv", default="data/measurements.csv"); pp.add_argument("--boot", type=int, default=300); pp.set_defaults(fn=cmd_ppl)
     mu = sp.add_parser("multi"); mu.add_argument("--registration", default="results/multilingual_predictions.json"); mu.set_defaults(fn=cmd_multi)
     lk = sp.add_parser("lookup"); lk.add_argument("--csv", default="data/measurements.csv"); lk.set_defaults(fn=cmd_lookup)
+    kn = sp.add_parser("kernels"); kn.add_argument("--registration", default="results/gguf_kernels_predictions.json"); kn.add_argument("--dequantized", default="results/model_changes_outcomes.json"); kn.set_defaults(fn=cmd_kernels)
     ch = sp.add_parser("changes"); ch.add_argument("--registration", default="results/model_changes_predictions.json"); ch.set_defaults(fn=cmd_changes)
     f = sp.add_parser("fp8"); f.add_argument("--batch-size", type=int, default=8); f.set_defaults(fn=cmd_fp8)
     a = p.parse_args(argv)
