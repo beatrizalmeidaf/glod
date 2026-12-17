@@ -23,7 +23,7 @@ Code and data for the paper *How Divergence Becomes Decision Flips in Compressed
 - **KL divergence reads as decisions only within one corpus.** Flips grow as √KL, but the conversion factor κ moves about **4×** across models and corpora. Of two compressors reported on different models and corpora whose flip rates differ by at least 10%, KL gives the smaller divergence to the one that changes more decisions in **11%** of cases, TV in **1%**.
 - **Why: KL averages before it takes the root.** Most of κ's corpus dependence is a Jensen factor. Statistics that are first order at every token, such as Hellinger distance, are as stable as TV.
 - **Speculative decoding.** TV measured under teacher forcing predicts greedy draft acceptance in vLLM with a mean error of **1.1–2.4%**, without the task-specific calibration that KL needs.
-- **Held out.** Four pre-registered tests (a new code domain, three new models with real kernels, native text in six languages, and model changes: llama.cpp GGUF files, LoRA fine-tunes and released updates) confirm the ratio and mark where it fails: under LoRA fine-tuning TV overstates flips by about a quarter.
+- **Held out.** Four pre-registered tests (a new code domain, three new models with real kernels, native text in six languages, and model changes: llama.cpp GGUF files, LoRA fine-tunes and released updates) confirm the ratio and mark where it fails: under LoRA fine-tuning flips/TV falls to about 0.75.
 
 GLOD is a research codebase: the full measurement pipeline behind the paper, the 802 measurements as a CSV, and `glod report`, which reports TV, flips and KL for any dense/compressed pair.
 
