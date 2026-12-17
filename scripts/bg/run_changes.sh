@@ -16,6 +16,7 @@ GGUF=$($PY -c "import json;print(' '.join(json.load(open('$REG'))['configs']['gg
 UPD=$($PY -c "import json;print(' '.join(json.load(open('$REG'))['configs']['updates'].get('$m',[])))")
 STEPS=$($PY -c "import json;print(' '.join(str(s) for s in json.load(open('$REG'))['configs']['lora']['steps']))")
 SUB=256
+PARTS=${PARTS:-"lora gguf upd"}   # subconjunto para refazer uma parte
 log "=== inicio $m | registro $(grep -o '"sha256_of_body": "[0-9a-f]*' $REG | cut -c20-35) | saida $GLOD_RESULTS"
 gpu_check "$DEVICE"
 mkdir -p "$GLOD_EXTRA_CACHE"
@@ -28,15 +29,15 @@ for c in $CORPORA; do   # links para o corpus e a referencia fp32 publicados (so
 done
 score() { step "$PY -m glod grid score --model $m --corpus $1 --device $DEVICE --logits-fp32 --subset $SUB --configs $2"; }
 # 1) LoRA: treina a escada uma vez e pontua cada passo
-step "$PY -m glod lora-ladder --model $m --device $DEVICE" && \
+[[ " $PARTS " == *" lora "* ]] && step "$PY -m glod lora-ladder --model $m --device $DEVICE" && \
   for s in $STEPS; do for c in $CORPORA; do score "$c" "lora@step$s"; done; done
 # 2) GGUF: baixa um arquivo, pontua nos quatro corpora, apaga
-for g in $GGUF; do
+[[ " $PARTS " == *" gguf "* ]] && for g in $GGUF; do
   for c in $CORPORA; do score "$c" "gguf@$g"; done
   rm -rf "$GLOD_EXTRA_CACHE/models--$(echo "${g%/*}" | sed 's|/|--|')"
 done
 # 3) atualizacoes: idem, um release por vez
-for u in $UPD; do
+[[ " $PARTS " == *" upd "* ]] && for u in $UPD; do
   for c in $CORPORA; do score "$c" "ckpt@$u"; done
   rm -rf "$GLOD_EXTRA_CACHE/models--$(echo "$u" | sed 's|/|--|')"
 done

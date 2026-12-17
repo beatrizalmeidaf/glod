@@ -36,7 +36,7 @@ def _load(p: Path) -> dict:
 
 def _write(name: str, obj: dict) -> None:
     AN.mkdir(parents=True, exist_ok=True)
-    (AN / f"revision_{name}.json").write_text(json.dumps(obj, indent=1))
+    (AN / f"revision_{name}.json").write_text(json.dumps(obj, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     print(f"-> {AN / f'revision_{name}.json'}")
 
 
@@ -570,10 +570,10 @@ def cmd_changes(args) -> None:
                                       "ratio_range": [float(min(p_["ratio"] for p_ in P)), float(max(p_["ratio"] for p_ in P))],
                                       "kl_range": [float(min(p_["kl"] for p_ in P)), float(max(p_["kl"] for p_ in P))],
                                       "median_dev_kl_curve": float(np.nanmedian([p_["dev_kl_curve"] for p_ in P]))}
-    print(json.dumps(res["criteria"], indent=1))
+    print(json.dumps(res["criteria"], indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     for kind in ("gguf", "lora", "update"):
         if f"summary_{kind}" in res:
-            print(kind, json.dumps(res[f"summary_{kind}"]))
+            print(kind, json.dumps(res[f"summary_{kind}"], default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     if excluded:
         print("excluded:", excluded)
     _write("changes", res)

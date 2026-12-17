@@ -14,6 +14,6 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-.}"
 MODELS=(Qwen/Qwen3-4B allenai/OLMo-2-0425-1B-Instruct google/gemma-3-4b-it)
 export CH_MODEL=${MODELS[$SLURM_ARRAY_TASK_ID]}
-export LOG=$PWD/var/logs/changes_${SLURM_ARRAY_TASK_ID}.txt
+export LOG=${LOG:-$PWD/var/logs/changes_${SLURM_ARRAY_TASK_ID}.txt}
 echo "== $CH_MODEL | no $(hostname) | GPU ${CUDA_VISIBLE_DEVICES:-?}"
 DEVICE=cuda:0 srun --unbuffered scripts/bg/run_changes.sh

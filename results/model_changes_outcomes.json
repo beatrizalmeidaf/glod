@@ -1,0 +1,2410 @@
+{
+ "hash_ok": true,
+ "excluded": [],
+ "points": [
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf",
+   "flip": 0.021280765010189686,
+   "kl": 0.02511120266640664,
+   "tv": 0.02141072180284584,
+   "ratio": 0.9939302937167266,
+   "dev_kl_curve": 0.9939767540036689
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+   "flip": 0.06999529706850603,
+   "kl": 0.17735104559705234,
+   "tv": 0.06957267411533574,
+   "ratio": 1.006074553817921,
+   "dev_kl_curve": 1.153200491817148
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+   "flip": 0.034096253331243144,
+   "kl": 0.05497956333342693,
+   "tv": 0.032882771346948975,
+   "ratio": 1.0369032759280115,
+   "dev_kl_curve": 1.0487599424463008
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+   "flip": 0.025826932121022102,
+   "kl": 0.0372594210423114,
+   "tv": 0.0268884645718253,
+   "ratio": 0.9605208974291708,
+   "dev_kl_curve": 0.9774880323276945
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+   "flip": 0.018204263991221194,
+   "kl": 0.018895613066976076,
+   "tv": 0.018131467039166058,
+   "ratio": 1.0040149510184635,
+   "dev_kl_curve": 0.9894616236608238
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+   "flip": 0.010130898259915347,
+   "kl": 0.005238780272666204,
+   "tv": 0.009535297390506646,
+   "ratio": 1.0624627470981327,
+   "dev_kl_curve": 1.091088448123732
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+   "flip": 0.006446935256309767,
+   "kl": 0.002137411302537461,
+   "tv": 0.006255878084074778,
+   "ratio": 1.0305404244883467,
+   "dev_kl_curve": 1.119719959417166
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+   "flip": 0.002782567800595705,
+   "kl": 0.00047120461596071985,
+   "tv": 0.0027760682126575995,
+   "ratio": 1.0023412925908917,
+   "dev_kl_curve": 1.082064956283734
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.01994826775356639,
+   "kl": 0.022926832825051865,
+   "tv": 0.02737721779421999,
+   "ratio": 0.7286448134907982,
+   "dev_kl_curve": 0.9780536856478899
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.07379683335946073,
+   "kl": 0.18356235965222853,
+   "tv": 0.1193082875618134,
+   "ratio": 0.6185390375436135,
+   "dev_kl_curve": 1.1937254353874793
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.07732403197993416,
+   "kl": 0.21319919367844545,
+   "tv": 0.1391766342213366,
+   "ratio": 0.5555819941511413,
+   "dev_kl_curve": 1.1548645482706181
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.08367298949678632,
+   "kl": 0.21091446191624103,
+   "tv": 0.12892037902239223,
+   "ratio": 0.6490284168514051,
+   "dev_kl_curve": 1.2568867686294585
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.07620708575011757,
+   "kl": 0.1882421559289226,
+   "tv": 0.12026517244323402,
+   "ratio": 0.6336588074663746,
+   "dev_kl_curve": 1.2162810875611951
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.07034801693055338,
+   "kl": 0.1738085997759092,
+   "tv": 0.11446873845895532,
+   "ratio": 0.6145609524278792,
+   "dev_kl_curve": 1.171544483493625
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf",
+   "flip": 0.08862289572216162,
+   "kl": 0.1457626357568314,
+   "tv": 0.08620211739916946,
+   "ratio": 1.0280825853938418,
+   "dev_kl_curve": 0.9918168137615605
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+   "flip": 0.21539550104661104,
+   "kl": 0.7798200333845561,
+   "tv": 0.21111281068118498,
+   "ratio": 1.0202862647302517,
+   "dev_kl_curve": 1.0388855000546438
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+   "flip": 0.1261534832984463,
+   "kl": 0.2626194484798582,
+   "tv": 0.1223266622616718,
+   "ratio": 1.0312836217879342,
+   "dev_kl_curve": 1.0506543608748113
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+   "flip": 0.10704914649606416,
+   "kl": 0.1975562152258015,
+   "tv": 0.1025120068407503,
+   "ratio": 1.0442595925603346,
+   "dev_kl_curve": 1.0284809275171343
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+   "flip": 0.0743536071228515,
+   "kl": 0.10503025394979779,
+   "tv": 0.07087960051116811,
+   "ratio": 1.0490127848722286,
+   "dev_kl_curve": 0.9808965842334012
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+   "flip": 0.040626197706300306,
+   "kl": 0.0298101461180307,
+   "tv": 0.03862862332798572,
+   "ratio": 1.0517122849901663,
+   "dev_kl_curve": 1.0084145617084548
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+   "flip": 0.026887585129278576,
+   "kl": 0.013680096795777799,
+   "tv": 0.02547339210113199,
+   "ratio": 1.055516478627271,
+   "dev_kl_curve": 0.9866504184205989
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+   "flip": 0.012087620507680061,
+   "kl": 0.002861617378841595,
+   "tv": 0.011791844888060494,
+   "ratio": 1.025083065663376,
+   "dev_kl_curve": 0.9726999430892362
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.09289778590170701,
+   "kl": 0.1446704893004356,
+   "tv": 0.12606372869239435,
+   "ratio": 0.7369112976848804,
+   "dev_kl_curve": 1.0435907352506226
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.24201774816474542,
+   "kl": 0.6693908871586813,
+   "tv": 0.3297203520918322,
+   "ratio": 0.7340091281272796,
+   "dev_kl_curve": 1.2602631854110289
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.2428727262006545,
+   "kl": 0.6922051020931999,
+   "tv": 0.33810914965471117,
+   "ratio": 0.7183263938544242,
+   "dev_kl_curve": 1.2436199967712318
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.28226067985494857,
+   "kl": 0.8349630312695986,
+   "tv": 0.3598770542949043,
+   "ratio": 0.7843253035622763,
+   "dev_kl_curve": 1.315493703167386
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.24083846811521567,
+   "kl": 0.6622842021788783,
+   "tv": 0.32566612307255716,
+   "ratio": 0.7395257014852533,
+   "dev_kl_curve": 1.260858572283446
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.23774285798520003,
+   "kl": 0.641279094153306,
+   "tv": 0.3217434788080835,
+   "ratio": 0.7389205178794348,
+   "dev_kl_curve": 1.264949487495973
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf",
+   "flip": 0.11729561797996915,
+   "kl": 0.17031165789726535,
+   "tv": 0.10760456753328326,
+   "ratio": 1.090061701550804,
+   "dev_kl_curve": 0.9843953071590896
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+   "flip": 0.2641812770210085,
+   "kl": 0.8313114714366691,
+   "tv": 0.25472475227418595,
+   "ratio": 1.03712448304452,
+   "dev_kl_curve": 1.0126772485523368
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+   "flip": 0.16491776923244042,
+   "kl": 0.3624448913616422,
+   "tv": 0.15402083829330637,
+   "ratio": 1.0707497184139636,
+   "dev_kl_curve": 0.9528703176179516
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+   "flip": 0.13839101436051185,
+   "kl": 0.23308269451862107,
+   "tv": 0.12877393700951908,
+   "ratio": 1.0746818616742444,
+   "dev_kl_curve": 0.9945869910848038
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+   "flip": 0.0956788111842534,
+   "kl": 0.11686115562243449,
+   "tv": 0.08874663779269854,
+   "ratio": 1.0781119551565164,
+   "dev_kl_curve": 0.9672847620140494
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+   "flip": 0.05453083925351409,
+   "kl": 0.03443789885651861,
+   "tv": 0.0494145034460756,
+   "ratio": 1.1035391524883333,
+   "dev_kl_curve": 1.0084636890660355
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+   "flip": 0.03806296030763214,
+   "kl": 0.015084521807708499,
+   "tv": 0.03261543276545529,
+   "ratio": 1.1670230035379636,
+   "dev_kl_curve": 1.0585738769874296
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+   "flip": 0.01701101479502053,
+   "kl": 0.003266747457422971,
+   "tv": 0.015263434424731446,
+   "ratio": 1.1144945705966063,
+   "dev_kl_curve": 1.0077523510770054
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.08538095548458581,
+   "kl": 0.11255585976309973,
+   "tv": 0.11601515039225521,
+   "ratio": 0.7359466000423817,
+   "dev_kl_curve": 0.8793409727256352
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.2681135805687719,
+   "kl": 0.7108752346416891,
+   "tv": 0.3386412509990048,
+   "ratio": 0.791733375003271,
+   "dev_kl_curve": 1.1104115582068355
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.284668361250516,
+   "kl": 0.7880888887583909,
+   "tv": 0.3558336467580366,
+   "ratio": 0.8000040576378874,
+   "dev_kl_curve": 1.120391424531081
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.3130635034434813,
+   "kl": 0.9191678550281698,
+   "tv": 0.385835137900671,
+   "ratio": 0.8113918943382394,
+   "dev_kl_curve": 1.1419199711569434
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.27667340155119596,
+   "kl": 0.7352698986435439,
+   "tv": 0.3384316281190068,
+   "ratio": 0.8175163860686979,
+   "dev_kl_curve": 1.1269113246119293
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.26591931173825195,
+   "kl": 0.711257772168999,
+   "tv": 0.34170835841646024,
+   "ratio": 0.7782054643631524,
+   "dev_kl_curve": 1.1010310236979377
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-IQ4_XS.gguf",
+   "flip": 0.13118489583333334,
+   "kl": 0.11408139919328257,
+   "tv": 0.11307962609545281,
+   "ratio": 1.1601108030070555,
+   "dev_kl_curve": 0.9920204523314067
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q2_K.gguf",
+   "flip": 0.2996012369791667,
+   "kl": 0.6036004399922456,
+   "tv": 0.27538153503416285,
+   "ratio": 1.087949622119723,
+   "dev_kl_curve": 1.0301606120050233
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q3_K_M.gguf",
+   "flip": 0.18357340494791666,
+   "kl": 0.22853081211903373,
+   "tv": 0.16001212928510045,
+   "ratio": 1.1472468104017044,
+   "dev_kl_curve": 0.9993328076539434
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_0.gguf",
+   "flip": 0.15334065755208334,
+   "kl": 0.1545471593187761,
+   "tv": 0.1330130805884762,
+   "ratio": 1.1528238942641875,
+   "dev_kl_curve": 1.0044375323789094
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q4_K_M.gguf",
+   "flip": 0.10784912109375,
+   "kl": 0.07698602989662602,
+   "tv": 0.09157513665449786,
+   "ratio": 1.1777118225949468,
+   "dev_kl_curve": 0.9823210659175616
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q5_K_M.gguf",
+   "flip": 0.060953776041666664,
+   "kl": 0.024018215856006223,
+   "tv": 0.051182072619803565,
+   "ratio": 1.1909204321296318,
+   "dev_kl_curve": 0.9632632006241496
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q6_K.gguf",
+   "flip": 0.042195638020833336,
+   "kl": 0.010656379929778631,
+   "tv": 0.03440828955511472,
+   "ratio": 1.2263218708748933,
+   "dev_kl_curve": 0.979421275995182
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@unsloth/gemma-3-4b-it-GGUF/gemma-3-4b-it-Q8_0.gguf",
+   "flip": 0.018900553385416668,
+   "kl": 0.0022280197223306566,
+   "tv": 0.015758737374837555,
+   "ratio": 1.1993697804492727,
+   "dev_kl_curve": 0.919837429961921
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.08237711588541667,
+   "kl": 0.04629784312126873,
+   "tv": 0.09501001182131248,
+   "ratio": 0.8670361607821417,
+   "dev_kl_curve": 0.9543755835551295
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.17799886067708334,
+   "kl": 0.23793983841552477,
+   "tv": 0.23281570732812198,
+   "ratio": 0.7645483318967746,
+   "dev_kl_curve": 0.9506670799822209
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.18927001953125,
+   "kl": 0.27985422091709616,
+   "tv": 0.2540461672677953,
+   "ratio": 0.7450221413170803,
+   "dev_kl_curve": 0.9361792631587261
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.22281901041666666,
+   "kl": 0.3096315615191418,
+   "tv": 0.264438165271315,
+   "ratio": 0.8426129041851926,
+   "dev_kl_curve": 1.050644445805225
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.18363444010416666,
+   "kl": 0.26289974250752396,
+   "tv": 0.24439693857690484,
+   "ratio": 0.7513778248346678,
+   "dev_kl_curve": 0.9355585732521362
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.17305501302083334,
+   "kl": 0.22901562185257754,
+   "tv": 0.22951850990629533,
+   "ratio": 0.7539915324976878,
+   "dev_kl_curve": 0.9411290689614934
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Instruct-2507",
+   "flip": 0.08810193321616872,
+   "kl": 0.35150086943634384,
+   "tv": 0.08755641967480443,
+   "ratio": 1.006230423119063,
+   "dev_kl_curve": 0.7455005454817459
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Thinking-2507",
+   "flip": 0.10022847100175747,
+   "kl": 0.36895507949762807,
+   "tv": 0.10119706100706963,
+   "ratio": 0.9904286745516799,
+   "dev_kl_curve": 0.8261745355423191
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+   "flip": 0.03569420035149385,
+   "kl": 0.0440391627933466,
+   "tv": 0.03501249479473416,
+   "ratio": 1.019470350820651,
+   "dev_kl_curve": 0.9287315850465178
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+   "flip": 0.03456942003514939,
+   "kl": 0.036512169251491734,
+   "tv": 0.03397600039809794,
+   "ratio": 1.0174658473657383,
+   "dev_kl_curve": 0.9954165154584204
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+   "flip": 0.01430579964850615,
+   "kl": 0.00625245973204291,
+   "tv": 0.013698087850682945,
+   "ratio": 1.0443647175027357,
+   "dev_kl_curve": 1.0697218183410468
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+   "flip": 0.009279437609841828,
+   "kl": 0.0025161558563513895,
+   "tv": 0.008733279173304865,
+   "ratio": 1.0625376133865516,
+   "dev_kl_curve": 1.1351613540693275
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+   "flip": 0.003532513181019332,
+   "kl": 0.0003695347586541574,
+   "tv": 0.003346788692330335,
+   "ratio": 1.0554933417561176,
+   "dev_kl_curve": 1.219363641647036
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.01680140597539543,
+   "kl": 0.02106022698071759,
+   "tv": 0.03293720137907491,
+   "ratio": 0.5101042369091324,
+   "dev_kl_curve": 0.6514646419923403
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.11115992970123023,
+   "kl": 0.28067347335264176,
+   "tv": 0.16242293919282463,
+   "ratio": 0.6843856554600568,
+   "dev_kl_curve": 1.0623275685039555
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.11265377855887522,
+   "kl": 0.290217223177183,
+   "tv": 0.16510327657810614,
+   "ratio": 0.6823230943304847,
+   "dev_kl_curve": 1.0573112611717566
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.08205623901581723,
+   "kl": 0.20475871947921948,
+   "tv": 0.13599147243654616,
+   "ratio": 0.6033925329700713,
+   "dev_kl_curve": 0.9300072807695583
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.11481546572934974,
+   "kl": 0.3018294198031802,
+   "tv": 0.16724995305717733,
+   "ratio": 0.6864902717796163,
+   "dev_kl_curve": 1.0549781922330534
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.08896309314586995,
+   "kl": 0.2113400472348053,
+   "tv": 0.13652193050831207,
+   "ratio": 0.6516395777193722,
+   "dev_kl_curve": 0.9911848079593627
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Instruct-2507",
+   "flip": 0.20203913914428065,
+   "kl": 0.6431748889425596,
+   "tv": 0.20761247731336532,
+   "ratio": 0.9731550904781489,
+   "dev_kl_curve": 1.1343912340169964
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Thinking-2507",
+   "flip": 0.1993425445580153,
+   "kl": 0.6682118870084872,
+   "tv": 0.21294893411207036,
+   "ratio": 0.9361049182481735,
+   "dev_kl_curve": 1.0973272804349878
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+   "flip": 0.09196671631824953,
+   "kl": 0.19682535294512918,
+   "tv": 0.0898365497968378,
+   "ratio": 1.0237115798216763,
+   "dev_kl_curve": 0.95354479445355
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+   "flip": 0.0885253479891109,
+   "kl": 0.18473726282591973,
+   "tv": 0.08631662116747141,
+   "ratio": 1.0255886617405252,
+   "dev_kl_curve": 0.9484991476718807
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+   "flip": 0.03438800143818378,
+   "kl": 0.028540896880067182,
+   "tv": 0.03345741780884806,
+   "ratio": 1.0278139704221174,
+   "dev_kl_curve": 0.9694453196731356
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+   "flip": 0.020699573681236837,
+   "kl": 0.010694923906421194,
+   "tv": 0.020757310786588757,
+   "ratio": 0.9972184689073874,
+   "dev_kl_curve": 0.9702822805560612
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+   "flip": 0.00937387641892239,
+   "kl": 0.0019625919339832398,
+   "tv": 0.008791797947860752,
+   "ratio": 1.0662069891179962,
+   "dev_kl_curve": 1.0575178886099241
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.0524166623863578,
+   "kl": 0.06723068911197025,
+   "tv": 0.06962798414710153,
+   "ratio": 0.7528102820788012,
+   "dev_kl_curve": 0.9480606164197851
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.19441162874313012,
+   "kl": 0.5582606588263452,
+   "tv": 0.30799584205264696,
+   "ratio": 0.6312151081244095,
+   "dev_kl_curve": 1.1746345887446275
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.17915660794082902,
+   "kl": 0.49760676536297227,
+   "tv": 0.2873494745157526,
+   "ratio": 0.623479852339203,
+   "dev_kl_curve": 1.1489155712328727
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.17032205043915968,
+   "kl": 0.48857986070318987,
+   "tv": 0.28527535920083286,
+   "ratio": 0.5970443816679363,
+   "dev_kl_curve": 1.1026677461827423
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.17841183419795573,
+   "kl": 0.4779432971096169,
+   "tv": 0.27328529052886785,
+   "ratio": 0.6528409701549949,
+   "dev_kl_curve": 1.1682859640801184
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.1690893214854384,
+   "kl": 0.46505364843493086,
+   "tv": 0.2765379653661869,
+   "ratio": 0.6114506601707768,
+   "dev_kl_curve": 1.1230319743815576
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Instruct-2507",
+   "flip": 0.31114631248667257,
+   "kl": 0.8843164436750967,
+   "tv": 0.3109656109319727,
+   "ratio": 1.0005810981933285,
+   "dev_kl_curve": 1.1411648595586037
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Thinking-2507",
+   "flip": 0.26758461022938435,
+   "kl": 0.789392129151964,
+   "tv": 0.2742130446851814,
+   "ratio": 0.9758274284018581,
+   "dev_kl_curve": 1.0406152583867583
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+   "flip": 0.1476833094708624,
+   "kl": 0.27056337410899073,
+   "tv": 0.1402920581666435,
+   "ratio": 1.0526847449585444,
+   "dev_kl_curve": 0.9979338295587499
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+   "flip": 0.14192585371797606,
+   "kl": 0.24957300877205738,
+   "tv": 0.1331826533561679,
+   "ratio": 1.0656481917237852,
+   "dev_kl_curve": 0.9998338888223571
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+   "flip": 0.05702622840954093,
+   "kl": 0.0404085500705617,
+   "tv": 0.05271840688688379,
+   "ratio": 1.0817138031484959,
+   "dev_kl_curve": 1.0278649162453803
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+   "flip": 0.035610930027111826,
+   "kl": 0.015336140243525028,
+   "tv": 0.03235213299218152,
+   "ratio": 1.1007289700409506,
+   "dev_kl_curve": 1.0581456921010877
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+   "flip": 0.014865811679410241,
+   "kl": 0.0025454717078600684,
+   "tv": 0.01338239034660097,
+   "ratio": 1.1108487567907515,
+   "dev_kl_curve": 1.1157975152157442
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.07423767021049746,
+   "kl": 0.0739646921862076,
+   "tv": 0.08824599708316264,
+   "ratio": 0.8412582175317959,
+   "dev_kl_curve": 0.9795250042414293
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.2862887257440522,
+   "kl": 0.7796615912821654,
+   "tv": 0.40764785414426474,
+   "ratio": 0.7022942052400352,
+   "dev_kl_curve": 1.1205021343127326
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.27842934170042954,
+   "kl": 0.7086303938034823,
+   "tv": 0.37863485485184906,
+   "ratio": 0.7353505313433768,
+   "dev_kl_curve": 1.144799485632117
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.2691991348585006,
+   "kl": 0.7870322636285362,
+   "tv": 0.4117276936979568,
+   "ratio": 0.6538280979855218,
+   "dev_kl_curve": 1.0485125151847692
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.25418100953483413,
+   "kl": 0.5863388362291643,
+   "tv": 0.32677382766310453,
+   "ratio": 0.7778499623197739,
+   "dev_kl_curve": 1.1524112100972452
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.25418100953483413,
+   "kl": 0.6885724178142083,
+   "tv": 0.37768012261790945,
+   "ratio": 0.6730060554232117,
+   "dev_kl_curve": 1.0606981942420626
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Instruct-2507",
+   "flip": 0.24403889973958334,
+   "kl": 0.3737682845566055,
+   "tv": 0.2387198231532602,
+   "ratio": 1.022281671107423,
+   "dev_kl_curve": 1.0554060393588767
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@Qwen/Qwen3-4B-Thinking-2507",
+   "flip": 0.24656168619791666,
+   "kl": 0.373738256421922,
+   "tv": 0.23873887183780348,
+   "ratio": 1.0327672418818663,
+   "dev_kl_curve": 1.0663583891537411
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+   "flip": 0.17095947265625,
+   "kl": 0.22600027777512732,
+   "tv": 0.15882238362600098,
+   "ratio": 1.0764192600133098,
+   "dev_kl_curve": 0.9458430231383532
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+   "flip": 0.16416422526041666,
+   "kl": 0.2043206297512911,
+   "tv": 0.15075962154806796,
+   "ratio": 1.0889137527323574,
+   "dev_kl_curve": 0.9542133717790112
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+   "flip": 0.06549072265625,
+   "kl": 0.028952514109529304,
+   "tv": 0.05738835122055783,
+   "ratio": 1.141184948920256,
+   "dev_kl_curve": 0.9908295691210718
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+   "flip": 0.041727701822916664,
+   "kl": 0.010820748951370146,
+   "tv": 0.036036979604051424,
+   "ratio": 1.1579134067669052,
+   "dev_kl_curve": 1.0221042711825388
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+   "flip": 0.018086751302083332,
+   "kl": 0.0019534509259169553,
+   "tv": 0.014920535361018521,
+   "ratio": 1.2122052503113854,
+   "dev_kl_curve": 1.024226638998108
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.034342447916666664,
+   "kl": 0.02044697708982624,
+   "tv": 0.06012808316863818,
+   "ratio": 0.5711548765050126,
+   "dev_kl_curve": 0.616029875859699
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.13313802083333334,
+   "kl": 0.2389951829754632,
+   "tv": 0.23944722935913085,
+   "ratio": 0.5560223903599593,
+   "dev_kl_curve": 0.7167066289127833
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.14103190104166666,
+   "kl": 0.23301516218618137,
+   "tv": 0.23324125942823817,
+   "ratio": 0.6046610337613025,
+   "dev_kl_curve": 0.7686776639331575
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.11586507161458333,
+   "kl": 0.2627556515190727,
+   "tv": 0.25269795807655027,
+   "ratio": 0.4585121007566041,
+   "dev_kl_curve": 0.5954430011261168
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.14182535807291666,
+   "kl": 0.23727952447293058,
+   "tv": 0.23601951319349565,
+   "ratio": 0.6009052224281308,
+   "dev_kl_curve": 0.7661697231986788
+  },
+  {
+   "model": "Qwen/Qwen3-4B",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.11189778645833333,
+   "kl": 0.21842422187185132,
+   "tv": 0.2276982175461005,
+   "ratio": 0.49143022577977863,
+   "dev_kl_curve": 0.6295016339257596
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-DPO",
+   "flip": 0.04257653437981307,
+   "kl": 0.031536141359159865,
+   "tv": 0.04366869022849179,
+   "ratio": 0.9749899563516988,
+   "dev_kl_curve": 0.972536991796848
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-RLVR1",
+   "flip": 0.020950693081840624,
+   "kl": 0.008383079457940135,
+   "tv": 0.02224213192519689,
+   "ratio": 0.9419372725735312,
+   "dev_kl_curve": 0.928798034213499
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-SFT",
+   "flip": 0.07093275945734961,
+   "kl": 0.07806464049073629,
+   "tv": 0.07528696899062616,
+   "ratio": 0.9421651636179074,
+   "dev_kl_curve": 1.029354767672075
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B",
+   "flip": 0.13614785745933286,
+   "kl": 0.27830215626732846,
+   "tv": 0.14976578983376237,
+   "ratio": 0.9090718087919464,
+   "dev_kl_curve": 1.0457428204495165
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+   "flip": 0.14173892862417453,
+   "kl": 0.32978150946986967,
+   "tv": 0.1457572622632925,
+   "ratio": 0.9724313315390122,
+   "dev_kl_curve": 1.000027413136586
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+   "flip": 0.05949743654661688,
+   "kl": 0.060707044524688496,
+   "tv": 0.057384224712515065,
+   "ratio": 1.0368256580042448,
+   "dev_kl_curve": 0.9792151694284997
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+   "flip": 0.041859189400173004,
+   "kl": 0.030951980960986534,
+   "tv": 0.03953587790471371,
+   "ratio": 1.0587646365425034,
+   "dev_kl_curve": 0.9651408624943486
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+   "flip": 0.032301622465556894,
+   "kl": 0.018358627769296143,
+   "tv": 0.03074569437974638,
+   "ratio": 1.0506063732564608,
+   "dev_kl_curve": 0.9672985534965025
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+   "flip": 0.01595037660611431,
+   "kl": 0.004643367246422081,
+   "tv": 0.015487038759144318,
+   "ratio": 1.0299177818416974,
+   "dev_kl_curve": 0.9503990745607068
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+   "flip": 0.009494271789353756,
+   "kl": 0.0015395232972215307,
+   "tv": 0.00904848407141006,
+   "ratio": 1.0492665638161673,
+   "dev_kl_curve": 0.9830084110781241
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf",
+   "flip": 0.0033757410806591133,
+   "kl": 0.00022384710506366128,
+   "tv": 0.00347589640911194,
+   "ratio": 0.9711857556542038,
+   "dev_kl_curve": 0.9174793035343948
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.025803320885288097,
+   "kl": 0.013159955321147478,
+   "tv": 0.026425793538990158,
+   "ratio": 0.9764445047682815,
+   "dev_kl_curve": 0.9128012271691556
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.0930227651539127,
+   "kl": 0.13774365179849038,
+   "tv": 0.10232529066624332,
+   "ratio": 0.9090886969217329,
+   "dev_kl_curve": 1.0159606396880547
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.1071164841656645,
+   "kl": 0.17195195202519298,
+   "tv": 0.12167700403927201,
+   "ratio": 0.8803346615198709,
+   "dev_kl_curve": 1.046956270980519
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.09568116125493174,
+   "kl": 0.1615696329286588,
+   "tv": 0.11403452353329899,
+   "ratio": 0.8390543345146882,
+   "dev_kl_curve": 0.9647965321353591
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.10502774437200667,
+   "kl": 0.16324757364319217,
+   "tv": 0.11804819513695708,
+   "ratio": 0.889702246189835,
+   "dev_kl_curve": 1.0535802406776005
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "gsm8k",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.08591261050277443,
+   "kl": 0.11821274733126633,
+   "tv": 0.09306406592612161,
+   "ratio": 0.923155566520978,
+   "dev_kl_curve": 1.0129337421654943
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-DPO",
+   "flip": 0.06411048828832669,
+   "kl": 0.031178166264223463,
+   "tv": 0.052229538296309254,
+   "ratio": 1.2274756848244432,
+   "dev_kl_curve": 0.816752952308545
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-RLVR1",
+   "flip": 0.03791640913062938,
+   "kl": 0.008639269387568886,
+   "tv": 0.03246988438050825,
+   "ratio": 1.1677408113405754,
+   "dev_kl_curve": 0.8875400677525814
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-SFT",
+   "flip": 0.17172147743984315,
+   "kl": 0.18944058646343476,
+   "tv": 0.15313281353274869,
+   "ratio": 1.1213891619846659,
+   "dev_kl_curve": 0.9301296072599072
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B",
+   "flip": 0.33478974402694006,
+   "kl": 0.7203258549194299,
+   "tv": 0.32915600112764704,
+   "ratio": 1.0171157228790983,
+   "dev_kl_curve": 0.9628091856614612
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+   "flip": 0.3304418252733434,
+   "kl": 0.7056929035599223,
+   "tv": 0.31305368056486227,
+   "ratio": 1.0555436520570742,
+   "dev_kl_curve": 0.9595951389274927
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+   "flip": 0.16500777936443659,
+   "kl": 0.15095761048124567,
+   "tv": 0.14442813868979465,
+   "ratio": 1.1424905206238465,
+   "dev_kl_curve": 0.9953342144168067
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+   "flip": 0.12779471003218312,
+   "kl": 0.0857107439601917,
+   "tv": 0.10837355046773532,
+   "ratio": 1.1792057146843207,
+   "dev_kl_curve": 1.0080863824170585
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+   "flip": 0.10125961763890962,
+   "kl": 0.05083862691629214,
+   "tv": 0.08350377662964148,
+   "ratio": 1.212635185208681,
+   "dev_kl_curve": 1.0231649667362723
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+   "flip": 0.055180204181674804,
+   "kl": 0.014038784053031465,
+   "tv": 0.04446484693899768,
+   "ratio": 1.2409849123595942,
+   "dev_kl_curve": 1.0261207139795714
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+   "flip": 0.032652017306421706,
+   "kl": 0.004737744673532129,
+   "tv": 0.02605798872897754,
+   "ratio": 1.2530520926241457,
+   "dev_kl_curve": 1.0161125977469834
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf",
+   "flip": 0.011253436774014792,
+   "kl": 0.0006128254746248881,
+   "tv": 0.009415937598758587,
+   "ratio": 1.1951477647322624,
+   "dev_kl_curve": 0.9233084334709644
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.06818133378801765,
+   "kl": 0.02460341313714912,
+   "tv": 0.059278125353929956,
+   "ratio": 1.1501938258156714,
+   "dev_kl_curve": 0.9718097287226433
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.2425882904580234,
+   "kl": 0.32443582425788303,
+   "tv": 0.2255362099441676,
+   "ratio": 1.075606841660047,
+   "dev_kl_curve": 1.0182024585372813
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.2498561350412413,
+   "kl": 0.3394032158261056,
+   "tv": 0.2340695462440615,
+   "ratio": 1.0674440099128457,
+   "dev_kl_curve": 1.0265258087585343
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.25548285342824867,
+   "kl": 0.3734843011074226,
+   "tv": 0.2501514881484054,
+   "ratio": 1.0213125467264077,
+   "dev_kl_curve": 1.0030984892952906
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.24209808393188262,
+   "kl": 0.3204979996380671,
+   "tv": 0.22547439441041842,
+   "ratio": 1.073727615789512,
+   "dev_kl_curve": 1.022043893663468
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "mmlu_en",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.2301626206867154,
+   "kl": 0.2848792461458978,
+   "tv": 0.2119344299538965,
+   "ratio": 1.0860086335985342,
+   "dev_kl_curve": 1.027460990729705
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-DPO",
+   "flip": 0.058011856688718964,
+   "kl": 0.011885143221970621,
+   "tv": 0.043075675191208196,
+   "ratio": 1.3467428294788346,
+   "dev_kl_curve": 0.9327387282998956
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-RLVR1",
+   "flip": 0.028112380788727555,
+   "kl": 0.0026944495453494655,
+   "tv": 0.02223967536628934,
+   "ratio": 1.2640643501181676,
+   "dev_kl_curve": 0.9046626011307711
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-SFT",
+   "flip": 0.20410688203453906,
+   "kl": 0.15829297295731234,
+   "tv": 0.16602015510570803,
+   "ratio": 1.2294102598842924,
+   "dev_kl_curve": 0.9780743504138529
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B",
+   "flip": 0.445966148294527,
+   "kl": 0.8684723489875318,
+   "tv": 0.40457902436575316,
+   "ratio": 1.1022967614143004,
+   "dev_kl_curve": 0.96419802202838
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+   "flip": 0.400463957384655,
+   "kl": 0.7040768385414702,
+   "tv": 0.3515222249437443,
+   "ratio": 1.1392279889237247,
+   "dev_kl_curve": 0.955075043795574
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+   "flip": 0.21694303634332845,
+   "kl": 0.17545350168764764,
+   "tv": 0.17321368718436791,
+   "ratio": 1.252458970591713,
+   "dev_kl_curve": 0.990742279839966
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+   "flip": 0.16528911418506745,
+   "kl": 0.09688358236752832,
+   "tv": 0.12929534337350804,
+   "ratio": 1.278384123298089,
+   "dev_kl_curve": 0.9964222337147635
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+   "flip": 0.1290317037546181,
+   "kl": 0.05454238229123271,
+   "tv": 0.09775766900632196,
+   "ratio": 1.319913875465603,
+   "dev_kl_curve": 1.0175468299269728
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+   "flip": 0.07040123721969241,
+   "kl": 0.015561823708254766,
+   "tv": 0.05263402552557905,
+   "ratio": 1.3375613306544234,
+   "dev_kl_curve": 0.9979185806936518
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+   "flip": 0.04270126299510267,
+   "kl": 0.005195352860961598,
+   "tv": 0.030989863836565046,
+   "ratio": 1.3779106362100018,
+   "dev_kl_curve": 1.0109110999677702
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf",
+   "flip": 0.01596357075350116,
+   "kl": 0.0007113036223753641,
+   "tv": 0.011384051969828328,
+   "ratio": 1.402274936534912,
+   "dev_kl_curve": 0.9575277504824231
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.09237907036687,
+   "kl": 0.03209058405766246,
+   "tv": 0.07581551593397555,
+   "ratio": 1.218471829002904,
+   "dev_kl_curve": 0.9335390545152159
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.29157144084543346,
+   "kl": 0.31973583711094483,
+   "tv": 0.24853015575157403,
+   "ratio": 1.1731833505825453,
+   "dev_kl_curve": 1.0057853032815998
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.313996047770427,
+   "kl": 0.3700949549081407,
+   "tv": 0.26911619190939723,
+   "ratio": 1.1667675792474774,
+   "dev_kl_curve": 1.0115455927685995
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.31322278546266863,
+   "kl": 0.3756695025547485,
+   "tv": 0.28095074056397856,
+   "ratio": 1.1148672711590202,
+   "dev_kl_curve": 1.0020260086227812
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.2946988572901452,
+   "kl": 0.32771419818589564,
+   "tv": 0.24958969788151894,
+   "ratio": 1.180733258590023,
+   "dev_kl_curve": 1.004926342457006
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.2850073030329066,
+   "kl": 0.2988168336722001,
+   "tv": 0.24185412426144082,
+   "ratio": 1.1784264746497266,
+   "dev_kl_curve": 1.0147417965734566
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-DPO",
+   "flip": 0.04071044921875,
+   "kl": 0.0050420343672280465,
+   "tv": 0.03039073697015664,
+   "ratio": 1.3395676866516004,
+   "dev_kl_curve": 0.9707173834226326
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-RLVR1",
+   "flip": 0.024312337239583332,
+   "kl": 0.0017714350451513556,
+   "tv": 0.017964209414809886,
+   "ratio": 1.3533764096259078,
+   "dev_kl_curve": 0.9411945612159703
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B-SFT",
+   "flip": 0.16721598307291666,
+   "kl": 0.08945246388393231,
+   "tv": 0.13564237245238162,
+   "ratio": 1.232770999575514,
+   "dev_kl_curve": 1.0520002811915499
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "update",
+   "config": "ckpt@allenai/OLMo-2-0425-1B",
+   "flip": 0.3603719075520833,
+   "kl": 0.6142186796743282,
+   "tv": 0.3157927496162315,
+   "ratio": 1.1411658690391937,
+   "dev_kl_curve": 0.9286158323851414
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q2_K.gguf",
+   "flip": 0.46209716796875,
+   "kl": 0.9490171338307443,
+   "tv": 0.40522805509608406,
+   "ratio": 1.1403385381576843,
+   "dev_kl_curve": 0.9733711001711225
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q3_K_M.gguf",
+   "flip": 0.231689453125,
+   "kl": 0.19705187965163132,
+   "tv": 0.18409391262687805,
+   "ratio": 1.2585394585783436,
+   "dev_kl_curve": 1.0109732866222332
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_0.gguf",
+   "flip": 0.17254638671875,
+   "kl": 0.10678362747861515,
+   "tv": 0.13417056314639753,
+   "ratio": 1.2860226764531015,
+   "dev_kl_curve": 1.0000249783267903
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+   "flip": 0.13456217447916666,
+   "kl": 0.06114285988861157,
+   "tv": 0.10187620587417782,
+   "ratio": 1.3208400658870003,
+   "dev_kl_curve": 1.0097617670206753
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q5_K_M.gguf",
+   "flip": 0.07328287760416667,
+   "kl": 0.016684067888538334,
+   "tv": 0.054031315753179564,
+   "ratio": 1.356303776478999,
+   "dev_kl_curve": 1.0037301054825898
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q6_K.gguf",
+   "flip": 0.044413248697916664,
+   "kl": 0.0053694780270744395,
+   "tv": 0.031024027622501473,
+   "ratio": 1.431575849478167,
+   "dev_kl_curve": 1.0285829914878573
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "gguf",
+   "config": "gguf@allenai/OLMo-2-0425-1B-Instruct-GGUF/OLMo-2-0425-1B-Instruct-Q8_0.gguf",
+   "flip": 0.016194661458333332,
+   "kl": 0.0008031814703165667,
+   "tv": 0.01194805770282909,
+   "ratio": 1.3554220996521236,
+   "dev_kl_curve": 0.90442312167013
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step10",
+   "flip": 0.047505696614583336,
+   "kl": 0.007914520013861568,
+   "tv": 0.041613581551507524,
+   "ratio": 1.1415911546998858,
+   "dev_kl_curve": 0.9192016557889683
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step100",
+   "flip": 0.19818115234375,
+   "kl": 0.13018180257389253,
+   "tv": 0.16690401618792663,
+   "ratio": 1.1873959469052362,
+   "dev_kl_curve": 1.0478590087536528
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step200",
+   "flip": 0.21901448567708334,
+   "kl": 0.16372872480202824,
+   "tv": 0.18728125620165184,
+   "ratio": 1.1694415667591598,
+   "dev_kl_curve": 1.0413122018597083
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step25",
+   "flip": 0.18711344401041666,
+   "kl": 0.12435825763706615,
+   "tv": 0.1698103327639866,
+   "ratio": 1.101896692414348,
+   "dev_kl_curve": 1.0105406291664436
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step400",
+   "flip": 0.20381673177083334,
+   "kl": 0.1450572625442449,
+   "tv": 0.17650187532450223,
+   "ratio": 1.154756749162649,
+   "dev_kl_curve": 1.0249684306844193
+  },
+  {
+   "model": "allenai/OLMo-2-0425-1B-Instruct",
+   "corpus": "wikitext_nat",
+   "kind": "lora",
+   "config": "lora@step50",
+   "flip": 0.18125406901041666,
+   "kl": 0.1066069180380665,
+   "tv": 0.1514383731889797,
+   "ratio": 1.1968833604956255,
+   "dev_kl_curve": 1.0512983503220754
+  }
+ ],
+ "refs": {
+  "google/gemma-3-4b-it|gsm8k": {
+   "gguf": {
+    "n": 8,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0050447524181922,
+    "median_dev_kl_curve": 1.0487599424463008,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.626098922504994,
+    "median_dev_kl_curve": 1.182634959440552,
+    "F1": false,
+    "F2": false,
+    "F3": false
+   }
+  },
+  "google/gemma-3-4b-it|mmlu_en": {
+   "gguf": {
+    "n": 8,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0377716071741343,
+    "median_dev_kl_curve": 1.0001156877350077,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.7379159077821575,
+    "median_dev_kl_curve": 1.2605608788472376,
+    "F1": false,
+    "F2": false,
+    "F3": false
+   }
+  },
+  "google/gemma-3-4b-it|wikitext": {
+   "gguf": {
+    "n": 8,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0840868283536602,
+    "median_dev_kl_curve": 1.0011696710809046,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.7958687163205792,
+    "median_dev_kl_curve": 1.1154014913689583,
+    "F1": false,
+    "F2": false,
+    "F3": false
+   }
+  },
+  "google/gemma-3-4b-it|wikitext_nat": {
+   "gguf": {
+    "n": 8,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.1689113128010011,
+    "median_dev_kl_curve": 0.9871707591244842,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.7592699321972312,
+    "median_dev_kl_curve": 0.9458980744718571,
+    "F1": false,
+    "F2": false,
+    "F3": true
+   }
+  },
+  "Qwen/Qwen3-4B|gsm8k": {
+   "gguf": {
+    "n": 5,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0443647175027357,
+    "median_dev_kl_curve": 1.0325691668997337,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.6669813360249284,
+    "median_dev_kl_curve": 1.0230815000962081,
+    "F1": false,
+    "F2": false,
+    "F3": true
+   }
+  },
+  "Qwen/Qwen3-4B|mmlu_en": {
+   "gguf": {
+    "n": 5,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0255886617405252,
+    "median_dev_kl_curve": 0.9694453196731356,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.6273474802318062,
+    "median_dev_kl_curve": 1.135973772807215,
+    "F1": false,
+    "F2": false,
+    "F3": false
+   }
+  },
+  "Qwen/Qwen3-4B|wikitext": {
+   "gguf": {
+    "n": 5,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0817138031484959,
+    "median_dev_kl_curve": 1.0278649162453803,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.718822368291706,
+    "median_dev_kl_curve": 1.0906001642773977,
+    "F1": false,
+    "F2": false,
+    "F3": true
+   }
+  },
+  "Qwen/Qwen3-4B|wikitext_nat": {
+   "gguf": {
+    "n": 5,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.141184948920256,
+    "median_dev_kl_curve": 0.9908295691210718,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.0,
+    "median_ratio": 0.563588633432486,
+    "median_dev_kl_curve": 0.6731041314192714,
+    "F1": false,
+    "F2": false,
+    "F3": false
+   }
+  },
+  "allenai/OLMo-2-0425-1B-Instruct|gsm8k": {
+   "gguf": {
+    "n": 7,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0368256580042448,
+    "median_dev_kl_curve": 0.9732568614625011,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 0.5,
+    "median_ratio": 0.8993954715557839,
+    "median_dev_kl_curve": 1.0144471909267745,
+    "F1": false,
+    "F2": false,
+    "F3": true
+   }
+  },
+  "allenai/OLMo-2-0425-1B-Instruct|mmlu_en": {
+   "gguf": {
+    "n": 7,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.1951477647322624,
+    "median_dev_kl_curve": 1.0120994900820208,
+    "G1": true,
+    "G2": true,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.0746672287247794,
+    "median_dev_kl_curve": 1.0201231761003746,
+    "F1": true,
+    "F2": true,
+    "F3": true
+   }
+  },
+  "allenai/OLMo-2-0425-1B-Instruct|wikitext": {
+   "gguf": {
+    "n": 7,
+    "frac_in_band": 0.5,
+    "median_ratio": 1.319913875465603,
+    "median_dev_kl_curve": 0.9971704072042076,
+    "G1": false,
+    "G2": false,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.1758049126161358,
+    "median_dev_kl_curve": 1.005355822869303,
+    "F1": true,
+    "F2": true,
+    "F3": true
+   }
+  },
+  "allenai/OLMo-2-0425-1B-Instruct|wikitext_nat": {
+   "gguf": {
+    "n": 7,
+    "frac_in_band": 0.5,
+    "median_ratio": 1.3208400658870003,
+    "median_dev_kl_curve": 1.0067459362516327,
+    "G1": false,
+    "G2": false,
+    "G3": true
+   },
+   "lora": {
+    "n": 6,
+    "frac_in_band": 1.0,
+    "median_ratio": 1.1620991579609043,
+    "median_dev_kl_curve": 1.0331403162720638,
+    "F1": true,
+    "F2": true,
+    "F3": true
+   }
+  }
+ },
+ "criteria": {
+  "G1": {
+   "passed": 10,
+   "of": 12
+  },
+  "G2": {
+   "passed": 10,
+   "of": 12
+  },
+  "G3": {
+   "passed": 12,
+   "of": 12
+  },
+  "F1": {
+   "passed": 3,
+   "of": 12
+  },
+  "F2": {
+   "passed": 3,
+   "of": 12
+  },
+  "F3": {
+   "passed": 7,
+   "of": 12
+  },
+  "U1": {
+   "passed": 21,
+   "of": 24,
+   "pass": false
+  },
+  "U2": {
+   "pairs": 14493,
+   "tv_misordered": 0.05961498654522873,
+   "kl_misordered": 0.11315807631270268,
+   "pass": true
+  },
+  "U3": {
+   "median_abs_err": 0.14047232380115277,
+   "n": 176,
+   "pass": false
+  }
+ },
+ "summary_gguf": {
+  "n": 80,
+  "median_ratio": 1.0772656075849132,
+  "ratio_range": [
+   0.9605208974291708,
+   1.431575849478167
+  ],
+  "kl_range": [
+   0.00022384710506366128,
+   0.9490171338307443
+  ],
+  "median_dev_kl_curve": 0.9971704072042076
+ },
+ "summary_lora": {
+  "n": 72,
+  "median_ratio": 0.7534009072882445,
+  "ratio_range": [
+   0.4585121007566041,
+   1.218471829002904
+  ],
+  "kl_range": [
+   0.007914520013861568,
+   0.9191678550281698
+  ],
+  "median_dev_kl_curve": 1.0269933997441196
+ },
+ "summary_update": {
+  "n": 24,
+  "median_ratio": 1.0275244564946446,
+  "ratio_range": [
+   0.9090718087919464,
+   1.3533764096259078
+  ],
+  "kl_range": [
+   0.0017714350451513556,
+   0.8843164436750967
+  ],
+  "median_dev_kl_curve": 0.9674577027255062
+ },
+ "superseded": {
+  "reason": "official Qwen3 Q4_K_M and Q5_0 GGUF files were converted from the AWQ checkpoint, which folds channel scales into RMSNorm weights; the first loader kept the dense norms. All Qwen3 GGUF files were rescored after the loader copied the norms each file ships. Criteria unchanged.",
+  "scores": [
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+    "flip": 0.9991,
+    "kl": 17.0407,
+    "median_rel_change": 0.4447673559188843,
+    "corpus": "gsm8k"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+    "flip": 0.9993,
+    "kl": 15.9409,
+    "median_rel_change": 0.4447673559188843,
+    "corpus": "mmlu_en"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+    "flip": 0.9988,
+    "kl": 14.6538,
+    "median_rel_change": 0.4447673559188843,
+    "corpus": "wikitext"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+    "flip": 0.999,
+    "kl": 14.869,
+    "median_rel_change": 0.4447673559188843,
+    "corpus": "wikitext_nat"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+    "flip": 0.9993,
+    "kl": 17.324,
+    "median_rel_change": 0.44159817695617676,
+    "corpus": "gsm8k"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+    "flip": 0.9987,
+    "kl": 16.3378,
+    "median_rel_change": 0.44159817695617676,
+    "corpus": "mmlu_en"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+    "flip": 0.9989,
+    "kl": 15.1982,
+    "median_rel_change": 0.44159817695617676,
+    "corpus": "wikitext"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_0.gguf",
+    "flip": 0.9992,
+    "kl": 15.3554,
+    "median_rel_change": 0.44159817695617676,
+    "corpus": "wikitext_nat"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+    "flip": 0.0143,
+    "kl": 0.0063,
+    "median_rel_change": 0.03650104999542236,
+    "corpus": "gsm8k"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+    "flip": 0.0344,
+    "kl": 0.0285,
+    "median_rel_change": 0.03650104999542236,
+    "corpus": "mmlu_en"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+    "flip": 0.057,
+    "kl": 0.0404,
+    "median_rel_change": 0.03650104999542236,
+    "corpus": "wikitext"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q5_K_M.gguf",
+    "flip": 0.0655,
+    "kl": 0.029,
+    "median_rel_change": 0.03650104999542236,
+    "corpus": "wikitext_nat"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+    "flip": 0.0093,
+    "kl": 0.0025,
+    "median_rel_change": 0.01801178604364395,
+    "corpus": "gsm8k"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+    "flip": 0.0207,
+    "kl": 0.0107,
+    "median_rel_change": 0.01801178604364395,
+    "corpus": "mmlu_en"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+    "flip": 0.0356,
+    "kl": 0.0153,
+    "median_rel_change": 0.01801178604364395,
+    "corpus": "wikitext"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q6_K.gguf",
+    "flip": 0.0417,
+    "kl": 0.0108,
+    "median_rel_change": 0.01801178604364395,
+    "corpus": "wikitext_nat"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+    "flip": 0.0035,
+    "kl": 0.0004,
+    "median_rel_change": 0.0054519944824278355,
+    "corpus": "gsm8k"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+    "flip": 0.0094,
+    "kl": 0.002,
+    "median_rel_change": 0.0054519944824278355,
+    "corpus": "mmlu_en"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+    "flip": 0.0149,
+    "kl": 0.0025,
+    "median_rel_change": 0.0054519944824278355,
+    "corpus": "wikitext"
+   },
+   {
+    "config": "gguf@Qwen/Qwen3-4B-GGUF/Qwen3-4B-Q8_0.gguf",
+    "flip": 0.0181,
+    "kl": 0.002,
+    "median_rel_change": 0.0054519944824278355,
+    "corpus": "wikitext_nat"
+   }
+  ]
+ }
+}

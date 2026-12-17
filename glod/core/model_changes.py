@@ -4,8 +4,9 @@ Three kinds, all applied to the dense model in place and undone by ``bank.restor
 
 * ``load_gguf``: a llama.cpp GGUF file (Q4_K_M, Q6_K, ...). Every quantized matrix
   (attention and MLP projections, token embedding, output head) is dequantized
-  exactly with ``gguf-py``; norms are kept, since GGUF stores them unquantized
-  (and Gemma's are stored with a +1 offset that HF applies at run time).
+  exactly with ``gguf-py``. RMSNorm weights are copied as stored, since files converted
+  from an AWQ checkpoint fold channel scales into them; Gemma's are kept from the dense
+  model, because GGUF stores them with a +1 offset that HF applies at run time.
 * ``load_full_checkpoint``: another released checkpoint with the same architecture
   and tokenizer (a version update, a post-training stage): every decoder tensor.
 * ``apply_lora``: a low-rank adapter trained by ``glod.pipelines.finetune.lora_ladder``,
@@ -30,6 +31,11 @@ LOGGER = logging.getLogger(__name__)
 GGUF_MAP = {"attn_q": "self_attn.q_proj", "attn_k": "self_attn.k_proj", "attn_v": "self_attn.v_proj",
             "attn_output": "self_attn.o_proj", "ffn_gate": "mlp.gate_proj", "ffn_up": "mlp.up_proj",
             "ffn_down": "mlp.down_proj"}
+# RMSNorm weights ship unquantized; AWQ-derived files fold their channel scales into them,
+# so they are copied too (except Gemma, whose GGUF norms carry a +1 offset).
+GGUF_NORMS = {"attn_norm": "input_layernorm", "ffn_norm": "post_attention_layernorm",
+              "attn_post_norm": "post_attention_layernorm", "ffn_post_norm": "post_feedforward_layernorm",
+              "attn_q_norm": "self_attn.q_norm", "attn_k_norm": "self_attn.k_norm"}
 
 
 def _norm_key(k: str) -> str:
@@ -113,8 +119,21 @@ def load_gguf(bank, model, path: str | Path) -> dict:
     tensors: dict[str, torch.Tensor] = {}
     types: dict[str, int] = {}
     permuted = 0
+    def field(key):
+        f = reader.fields.get(key)
+        return bytes(f.parts[f.data[0]]).decode() if f is not None else ""
+
+    arch = field("general.architecture")
+    copy_norms = not arch.startswith("gemma")
     for t in reader.tensors:
         m = re.fullmatch(r"blk\.(\d+)\.(\w+)\.weight", t.name)
+        if copy_norms and m and m.group(2) in GGUF_NORMS:
+            tensors[f"layers.{m.group(1)}.{GGUF_NORMS[m.group(2)]}.weight"] = \
+                torch.from_numpy(np.ascontiguousarray(dequantize(t.data, t.tensor_type))).float()
+            continue
+        if copy_norms and t.name == "output_norm.weight":
+            tensors["norm.weight"] = torch.from_numpy(np.ascontiguousarray(dequantize(t.data, t.tensor_type))).float()
+            continue
         if m and m.group(2) in GGUF_MAP:
             name = f"layers.{m.group(1)}.{GGUF_MAP[m.group(2)]}.weight"
         elif t.name == "token_embd.weight":
@@ -122,7 +141,7 @@ def load_gguf(bank, model, path: str | Path) -> dict:
         elif t.name == "output.weight":
             name = "lm_head.weight"
         else:
-            continue  # norms and rope tables: unquantized in GGUF, kept from the dense model
+            continue  # rope tables (and Gemma norms): kept from the dense model
         w = torch.from_numpy(np.ascontiguousarray(dequantize(t.data, t.tensor_type))).float()
         types[t.tensor_type.name] = types.get(t.tensor_type.name, 0) + 1
         w0 = originals.get(name)
@@ -137,7 +156,8 @@ def load_gguf(bank, model, path: str | Path) -> dict:
                 w, permuted = alt, permuted + 1
         tensors[name] = w
     meta = _write(bank, model, tensors, allow_partial_rows=True)
-    meta.update({"gguf_types": types, "qk_unpermuted": permuted, "file": Path(path).name})
+    meta.update({"gguf_types": types, "qk_unpermuted": permuted, "file": Path(path).name,
+                 "source_name": field("general.name"), "norms_copied": copy_norms})
     if meta["median_rel_change"] > 0.5:
         raise RuntimeError(f"GGUF layout looks wrong: median relative change {meta['median_rel_change']:.3f}")
     return meta
