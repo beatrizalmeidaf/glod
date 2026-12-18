@@ -101,6 +101,127 @@ def stage_gsm8k(args) -> None:
         LOGGER.info("[%s] GSM8K acc %.4f (n=%d) %.0fs", name, acc, len(rows), time.time() - t0)
 
 
+# ------------------------------------------------- outras tarefas (registradas)
+def mmlu_disjoint(tokenizer, n: int, used: set[str], cache_dir: str, seed: int = 1234) -> list[dict]:
+    """Prompts MMLU-en no mesmo formato do corpus de referencia, fora dele."""
+    from datasets import load_dataset
+    ds = load_dataset("cais/mmlu", "all", split="test", cache_dir=f"{cache_dir}/datasets")
+    order = list(range(len(ds)))
+    random.Random(seed).shuffle(order)
+    letters = "ABCD"
+    out = []
+    for i in order:
+        r = ds[i]
+        ch = list(r["choices"])[:4]
+        if len(ch) < 4:
+            continue
+        text = ("Answer the question below, explaining your reasoning briefly, and "
+                "finish with 'Answer: <letter>'.\n\n"
+                f"Subject: {r['subject']}\nQuestion: {r['question']}\n"
+                + "\n".join(f"{letters[j]}) {c}" for j, c in enumerate(ch)))
+        prompt = _chat(tokenizer, text)
+        if prompt in used:
+            continue
+        out.append({"prompt": prompt, "source": "mmlu_en", "idx": i, "gold": letters[int(r["answer"])]})
+        if len(out) == n:
+            break
+    return out
+
+
+def parse_letter(text: str):
+    m = re.findall(r"Answer:\s*\**\s*\(?([ABCD])\b", text)
+    return m[-1] if m else None
+
+
+def mbpp_disjoint(tokenizer, n: int, used: set[str], cache_dir: str, seed: int = 1234) -> list[dict]:
+    """Tarefas MBPP (teste) no formato do corpus de codigo, fora dele; guarda os testes."""
+    from datasets import load_dataset
+    ds = load_dataset("google-research-datasets/mbpp", "full", split="test", cache_dir=f"{cache_dir}/datasets")
+    order = list(range(len(ds)))
+    random.Random(seed).shuffle(order)
+    out = []
+    for i in order:
+        r = ds[i]
+        text = ("Write a Python function for the task below. Reply with the code only.\n\n"
+                f"{r['text']}\nYour code should pass this test:\n{r['test_list'][0]}")
+        prompt = _chat(tokenizer, text)
+        if prompt in used:
+            continue
+        out.append({"prompt": prompt, "source": "code", "idx": i, "gold": "",
+                    "tests": list(r["test_list"]), "setup": r.get("test_setup_code") or ""})
+        if len(out) == n:
+            break
+    return out
+
+
+def extract_code(text: str) -> str:
+    m = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, flags=re.S)
+    code = m[0] if m else text
+    return "\n".join(line.rstrip() for line in code.strip().splitlines() if line.strip())
+
+
+def run_tests(code: str, setup: str, tests: list[str], timeout: float = 10.0) -> bool:
+    """Executa o codigo gerado com os asserts do MBPP num processo isolado (python -I, sem rede no no)."""
+    import resource
+    import subprocess
+    import tempfile
+
+    def limits():
+        resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
+        resource.setrlimit(resource.RLIMIT_CPU, (int(timeout), int(timeout)))
+
+    prog = "\n".join([setup, code, *tests]) + "\n"
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            p = subprocess.run([sys.executable, "-I", "-c", prog], cwd=d, capture_output=True,
+                               timeout=timeout, preexec_fn=limits, env={"PATH": "/usr/bin:/bin"})
+            return p.returncode == 0
+        except subprocess.TimeoutExpired:
+            return False
+
+
+def stage_task(args) -> None:
+    """Geracao livre em MMLU-en ou MBPP, com prompts fora do corpus de referencia (--exclude)."""
+    task = args.stage
+    out_dir = OUT / "closedloop" / slug(args.model)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    todo = [c for c in args.configs if not (out_dir / f"{task}_{c.replace('/', '--')}.json").exists()]
+    if not todo:
+        return
+    loaded = load_model(args.model, role="cfg", device=args.device, dtype="bfloat16", cache_dir=args.cache_dir)
+    bank = C.WeightBank(loaded.decoder)
+    ctrl = make_elastic_depth(loaded.model)
+    ctrl.allow_kv_cache = True
+    used = {r["prompt"] for r in json.loads(open(args.exclude).read())["records"]}
+    build = mmlu_disjoint if task == "mmlu" else mbpp_disjoint
+    records = build(loaded.tokenizer, args.n, used, args.cache_dir)
+    calib: dict = {}
+
+    def calib_fn():
+        if "x" not in calib:
+            calib["x"] = C.wikitext_calibration(loaded.tokenizer, 128, 512, cache_dir=f"{args.cache_dir}/datasets")
+        return calib["x"]
+
+    for name in todo:
+        t0 = time.time()
+        recs = [dict(r) for r in records]
+        with apply_config(name, loaded, bank, ctrl, calib_fn, args):
+            corpus = generate_greedy(loaded, recs, max_new_tokens=args.max_new_tokens, batch_size=args.batch)
+        rows = []
+        for r, g in zip(corpus.records, corpus.gen_ids):
+            if task == "mmlu":
+                ans = parse_letter(r["completion"])
+                ok = ans == r["gold"]
+            else:
+                ans = extract_code(r["completion"])
+                ok = run_tests(ans, r["setup"], r["tests"])
+            rows.append({"idx": r["idx"], "answer": ans, "n_tokens": len(g), "correct": bool(ok)})
+        acc = sum(x["correct"] for x in rows) / len(rows)
+        (out_dir / f"{task}_{name.replace('/', '--')}.json").write_text(json.dumps(
+            {"config": name, "acc": acc, "rows": rows, "completions": [r["completion"] for r in corpus.records]}))
+        LOGGER.info("[%s] %s acc %.4f (n=%d) %.0fs", name, task, acc, len(rows), time.time() - t0)
+
+
 # --------------------------------------------------------------- especulativa
 @torch.inference_mode()
 def _feed(model, cache: DynamicCache, tokens: list[int], device) -> torch.Tensor:
@@ -224,7 +345,7 @@ def stage_spec(args) -> None:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("stage", choices=["gsm8k", "spec"])
+    p.add_argument("stage", choices=["gsm8k", "spec", "mmlu", "mbpp"])
     p.add_argument("--model", required=True)
     p.add_argument("--draft-model", default=None)
     p.add_argument("--configs", nargs="+", required=True)
@@ -235,10 +356,11 @@ def main(argv=None) -> int:
     p.add_argument("--k", type=int, default=4)
     p.add_argument("--max-new-tokens", type=int, default=384)
     p.add_argument("--calib-batch", type=int, default=8)
+    p.add_argument("--exclude", default=None, help="corpus de referencia cujos prompts ficam de fora (mmlu/mbpp)")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, stream=sys.stdout, format="%(asctime)s | %(message)s", datefmt="%H:%M:%S")
     torch.set_grad_enabled(False)
-    {"gsm8k": stage_gsm8k, "spec": stage_spec}[args.stage](args)
+    {"gsm8k": stage_gsm8k, "spec": stage_spec, "mmlu": stage_task, "mbpp": stage_task}[args.stage](args)
     return 0
 
 

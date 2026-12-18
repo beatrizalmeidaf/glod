@@ -7,6 +7,7 @@ venv/
 *.egg-info/
 .ruff_cache/
 .ipynb_checkpoints/
+paper_acl/
 
 # Data & Models (only the published measurements are versioned)
 data/*

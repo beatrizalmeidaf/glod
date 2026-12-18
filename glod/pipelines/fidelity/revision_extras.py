@@ -9,6 +9,7 @@
     python -m glod revision-extras lookup      # ler um KL/TV publicado: erro com constantes por corpus, modelo nao visto
     GLOD_RESULTS=/local/$USER/ews_results/fid_wild python -m glod revision-extras fp8
     GLOD_RESULTS=/local/$USER/ews_results/fid_changes python -m glod revision-extras changes  # G1-G3, F1-F3, U1-U3
+    GLOD_RESULTS=/local/$USER/ews_results/fid_tasks python -m glod revision-extras tasks      # T1-T4, MMLU-en e MBPP
 
 Cada subcomando grava analysis/revision_<nome>.json na arvore GLOD_RESULTS.
 """
@@ -581,6 +582,83 @@ def cmd_changes(args) -> None:
 
 
 # ---------------------------------------------------------------- GGUF under llama.cpp kernels
+def cmd_tasks(args) -> None:
+    """Aplica T1-T4 (results/task_stage3_predictions.json): geracao livre em MMLU-en e MBPP contra
+    flips/TV/KL teacher-forced das referencias publicadas do mesmo modelo e corpus."""
+    import hashlib
+    from scipy.optimize import minimize_scalar
+    from scipy.stats import spearmanr
+    reg = json.loads(Path(args.registration).read_text())
+    body = {k: v for k, v in reg.items() if k not in ("sha256_of_body", "sha256_method", "registered_at")}
+    ok_hash = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == reg["sha256_of_body"]
+    print(f"registration hash {'OK' if ok_hash else 'MISMATCH'} ({reg['sha256_of_body'][:16]}, {reg['registered_at']})")
+    out = {"hash_ok": ok_hash, "tasks": {}}
+    for task, spec in reg["tasks"].items():
+        tf_root = Path(spec["tf_root"].replace("$USER", Path.home().name))
+        rows, excluded = [], []
+        for m in spec["models"]:
+            short = m.split("/")[-1]
+            ref_name = f"{short}__{spec['tf_corpus']}"
+            gdir = ROOT / "closedloop" / short
+            base_f = gdir / f"{task}_bf16.json"
+            ref_f = tf_root / ref_name / ref_name / "bf16.pt"
+            corpus_f = tf_root / "corpora" / f"{ref_name}.json"
+            if not (base_f.exists() and ref_f.exists() and corpus_f.exists()):
+                excluded.append({"model": m, "why": "missing dense generation or reference"}); continue
+            base = json.loads(base_f.read_text())
+            ref = _load(ref_f)
+            L = float(np.mean([len(g) for g in json.loads(corpus_f.read_text())["gen_ids"]]))
+            for cfg in reg["configs"]:
+                f, tf = gdir / f"{task}_{cfg}.json", tf_root / ref_name / ref_name / f"{cfg}.pt"
+                if not (f.exists() and tf.exists()):
+                    excluded.append({"model": m, "config": cfg, "why": "missing generation or teacher-forced score"}); continue
+                j, c = json.loads(f.read_text()), _load(tf)
+                changed = float(np.mean([a["answer"] != b["answer"] for a, b in zip(j["rows"], base["rows"])]))
+                outcome = float(np.mean([a["correct"] != b["correct"] for a, b in zip(j["rows"], base["rows"])]))
+                rows.append({"model": short, "config": cfg, "L": L,
+                             "flip": (c["top1"] != ref["top1"]).double().mean().item(),
+                             "tv": c["tv"].double().mean().item(), "kl": c["kl"].double().mean().item(),
+                             "acc": j["acc"], "acc_dense": base["acc"], "d_acc": j["acc"] - base["acc"],
+                             "answer_changed": changed, "outcome_changed": outcome})
+        res = {"n_pairs": len(rows), "n_models": len({r["model"] for r in rows}), "excluded": excluded, "rows": rows}
+        if len(rows) < 10:
+            out["tasks"][task] = res; continue
+        models = sorted({r["model"] for r in rows})
+        y = np.array([r["answer_changed"] for r in rows])
+        X = {"flip": lambda r: r["flip"], "tv": lambda r: r["tv"], "sqrt_kl": lambda r: math.sqrt(r["kl"])}
+        pred = {}
+        for name, x_of in X.items():
+            rho = float(spearmanr([x_of(r) for r in rows], y).statistic)
+            err_w = []
+            for m in models:
+                rm = [r for r in rows if r["model"] == m]
+                for i, r0 in enumerate(rm):
+                    tr = rm[:i] + rm[i + 1:]
+                    fobj = lambda lam: sum((1 - math.exp(-lam * r["L"] * x_of(r)) - r["answer_changed"]) ** 2 for r in tr)
+                    lam = minimize_scalar(fobj, bounds=(1e-5, 10), method="bounded").x
+                    err_w.append(abs(1 - math.exp(-lam * r0["L"] * x_of(r0)) - r0["answer_changed"]))
+            pred[name] = {"spearman_pooled": rho, "within_model_loco_mae_points": float(100 * np.mean(err_w))}
+        small = [r["answer_changed"] for r in rows if r["flip"] < reg["small_flip_threshold"]]
+        rho_acc = float(spearmanr(y, [r["d_acc"] for r in rows]).statistic)
+        crit = {
+            "T1": pred["flip"]["spearman_pooled"] > pred["sqrt_kl"]["spearman_pooled"]
+                  and pred["tv"]["spearman_pooled"] > pred["sqrt_kl"]["spearman_pooled"],
+            "T2": pred["flip"]["within_model_loco_mae_points"] < pred["sqrt_kl"]["within_model_loco_mae_points"]
+                  and pred["tv"]["within_model_loco_mae_points"] < pred["sqrt_kl"]["within_model_loco_mae_points"],
+            "T3": (float(np.median(small)) >= reg["small_flip_min_changed"]) if len(small) >= reg["small_flip_min_pairs"] else None,
+            "T4": rho_acc < 0,
+        }
+        res.update({"predictors": pred, "small_flip": {"n": len(small), "answer_changed_median": float(np.median(small)) if small else None},
+                    "spearman_changed_vs_d_acc": rho_acc, "criteria": crit})
+        out["tasks"][task] = res
+        print(f"[{task}] n={len(rows)} ({res['n_models']} models) excluded={len(excluded)}")
+        for k_, v in pred.items():
+            print(f"   {k_:8s} Spearman {v['spearman_pooled']:.3f}  within-model MAE {v['within_model_loco_mae_points']:.1f} pts")
+        print(f"   small flips: n={len(small)} median changed {100*res['small_flip']['answer_changed_median'] if small else float('nan'):.1f}% | "
+              f"changed vs d_acc Spearman {rho_acc:.3f} | criteria {crit}")
+    _write("tasks", out)
+
+
 def cmd_kernels(args) -> None:
     """Aplica K1-K4 (results/gguf_kernels_predictions.json), como registrados."""
     import hashlib
@@ -660,6 +738,7 @@ def main(argv=None) -> int:
     pp = sp.add_parser("ppl"); pp.add_argument("--csv", default="data/measurements.csv"); pp.add_argument("--boot", type=int, default=300); pp.set_defaults(fn=cmd_ppl)
     mu = sp.add_parser("multi"); mu.add_argument("--registration", default="results/multilingual_predictions.json"); mu.set_defaults(fn=cmd_multi)
     lk = sp.add_parser("lookup"); lk.add_argument("--csv", default="data/measurements.csv"); lk.set_defaults(fn=cmd_lookup)
+    tk = sp.add_parser("tasks"); tk.add_argument("--registration", default="results/task_stage3_predictions.json"); tk.set_defaults(fn=cmd_tasks)
     kn = sp.add_parser("kernels"); kn.add_argument("--registration", default="results/gguf_kernels_predictions.json"); kn.add_argument("--dequantized", default="results/model_changes_outcomes.json"); kn.set_defaults(fn=cmd_kernels)
     ch = sp.add_parser("changes"); ch.add_argument("--registration", default="results/model_changes_predictions.json"); ch.set_defaults(fn=cmd_changes)
     f = sp.add_parser("fp8"); f.add_argument("--batch-size", type=int, default=8); f.set_defaults(fn=cmd_fp8)
