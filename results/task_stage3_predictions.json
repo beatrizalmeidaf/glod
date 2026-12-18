@@ -1,0 +1,81 @@
+{
+ "test": "Pre-registered test of how teacher-forced flips, total variation and KL track changed final answers in free generation, on two tasks beyond GSM8K",
+ "motivation": "Published GSM8K result (paper Sec. 8, App. free generation): 98 pairs, Spearman of changed answers with flips 0.696, TV 0.695, sqrt(KL) 0.641; within-model leave-one-configuration-out MAE 6.4 / 6.6 / 11.7 points; configurations under 2% flips change a median 12% of answers; changed answers vs accuracy change Spearman -0.80.",
+ "configs": [
+  "awq4",
+  "g4",
+  "gptq4",
+  "mag20",
+  "sgpt50",
+  "u4",
+  "u5",
+  "u6",
+  "u8",
+  "wanda50"
+ ],
+ "configs_note": "the published weight configurations of each reference; KV-cache configurations (kv3, kv4) are excluded because free generation with a quantized cache was not used for GSM8K either",
+ "tasks": {
+  "mmlu": {
+   "tf_corpus": "mmlu_en",
+   "tf_root": "/local/$USER/ews_results/fid",
+   "n": 400,
+   "max_new_tokens": 384,
+   "models": [
+    "Qwen/Qwen3-4B",
+    "google/gemma-3-4b-it",
+    "microsoft/Phi-3.5-mini-instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "NousResearch/Meta-Llama-3-8B-Instruct",
+    "allenai/OLMo-2-0425-1B-Instruct",
+    "google/gemma-3-1b-it",
+    "google/gemma-3-12b-it",
+    "Qwen/Qwen3-14B"
+   ],
+   "prompts": "MMLU test questions, same template as the mmlu-en reference corpus, shuffled with seed 1234, excluding every prompt of that model's reference corpus",
+   "answer": "last 'Answer: <letter>' in the completion (None if absent)",
+   "correct": "answer equals the gold letter",
+   "answer_changed": "extracted letter differs from the dense model's (None counts as a value)"
+  },
+  "mbpp": {
+   "tf_corpus": "code",
+   "tf_root": "/local/$USER/ews_results/holdout",
+   "n": 200,
+   "max_new_tokens": 384,
+   "models": [
+    "Qwen/Qwen3-4B",
+    "google/gemma-3-4b-it",
+    "microsoft/Phi-3.5-mini-instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3",
+    "NousResearch/Meta-Llama-3-8B-Instruct",
+    "allenai/OLMo-2-1124-7B-Instruct",
+    "Qwen/Qwen3-8B",
+    "google/gemma-3-12b-it"
+   ],
+   "prompts": "MBPP test tasks, same template as the code reference corpus, shuffled with seed 1234, excluding every prompt of that model's reference corpus",
+   "answer": "first fenced code block (or the whole completion), blank lines dropped and trailing spaces stripped",
+   "correct": "pass@1: setup code, answer and all MBPP test asserts run in an isolated Python process (10 s, 2 GB) and exit with status 0",
+   "answer_changed": "normalized code differs from the dense model's; secondary: pass/fail outcome differs"
+  }
+ },
+ "generation": "greedy, batch 64, bf16, calibration as in the study (128 windows of 512 tokens of WikiText-2 train); dense model = configuration bf16",
+ "teacher_forced": "flips, TV and KL of the configuration on the model's published reference of that corpus (bf16 output head), averaged over all scored positions; L = mean generated length of that reference",
+ "small_flip_threshold": 0.02,
+ "small_flip_min_changed": 0.05,
+ "small_flip_min_pairs": 5,
+ "criteria": {
+  "T1": "per task: pooled Spearman between changed answers and the statistic is higher for flips and for TV than for sqrt(KL)",
+  "T2": "per task: with one calibration per model (P(changed)=1-exp(-lambda*L*x), lambda fitted on the model's other configurations, leave-one-configuration-out), the mean absolute error of flips and of TV is lower than that of sqrt(KL)",
+  "T3": "per task: configurations with teacher-forced flips below 2% change a median of at least 5% of final answers (evaluated if at least 5 such pairs)",
+  "T4": "per task: Spearman between changed answers and the change in accuracy is negative"
+ },
+ "reporting": "all four criteria for both tasks are reported whether they pass or fail; pairs missing a generation or a teacher-forced score are listed as excluded",
+ "code_commit": "8e1ae12",
+ "code_sha256": {
+  "glod/pipelines/tasks/closedloop.py": "31e4252aca40112396dfe777aa8bc50b41b6af1d5e891c6871793ed9342f6ec8",
+  "glod/pipelines/fidelity/revision_extras.py": "694e361f26f88a41da95eb6188da9d05c52ea04a947a6d011281e7e9480521ba",
+  "scripts/bg/run_tasks.sh": "f133dd56498a76a464427cd13c937772020d9c63153dfa43c12414ce1a94d92b"
+ },
+ "sha256_method": "sha256 of json.dumps(body, sort_keys=True, ensure_ascii=False) where body excludes sha256_of_body, sha256_method and registered_at",
+ "sha256_of_body": "563ea18a6eb9d55025dba64da382eea5b68a5802bf968735fb87cac85f722441",
+ "registered_at": "2026-12-18T16:06:35.571401+00:00"
+}
